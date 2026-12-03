@@ -1,8 +1,8 @@
 {
   "spec_version": "v0.3.3 (Anker v0.3.4)",
-  "status": "PROPOSAL_NOT_FROZEN",
-  "frozen_by": "",
-  "frozen_at": "",
+  "status": "FROZEN",
+  "frozen_by": "Fatih",
+  "frozen_at": "2026-12-03",
   "note": "Entscheidungen 1B, 2A, 3C (Fatih, Anker v0.3.4) umgesetzt. Die konkreten Werte des erweiterten Rasters (3C) sind ein Vorschlag von Claude und vor dem Freeze zu pruefen. Freeze durch Fatih: status='FROZEN', frozen_by, frozen_at setzen. Danach keine Aenderung ohne neue Version.",
   "decisions": {
     "1B": "n_rep = 500, c_post = 8.0 (uebrige Werte unveraendert)",
@@ -12,15 +12,40 @@
   },
   "master_seed": 20261124,
   "split": "dev",
-
   "generator_grid": {
-    "M0": [0.5, 1.0, 2.0],
-    "r": [0.0, 0.0001, 0.001, 0.01],
-    "sigma": [0.01, 0.05, 0.1, 0.3]
+    "M0": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "r": [
+      0.0,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "sigma": [
+      0.01,
+      0.05,
+      0.1,
+      0.3
+    ]
   },
   "label_grid": {
-    "X_escape": [-0.25, -0.5, -1.0, -1.5, -2.0, -3.0],
-    "dT_hold": [0.1, 0.2, 0.25, 0.5],
+    "X_escape": [
+      -0.25,
+      -0.5,
+      -1.0,
+      -1.5,
+      -2.0,
+      -3.0
+    ],
+    "dT_hold": [
+      0.1,
+      0.2,
+      0.25,
+      0.5
+    ],
     "constraint": "dT_hold < 0.5/|X_escape| (v0.3.3); jedes dT_hold muss ein ganzzahliges Vielfaches von 0.01 sein (Pruefung beim Start)"
   },
   "X_floor": -10.0,
@@ -42,35 +67,76 @@
   },
   "delta_bif_rule": "max(dT_obs, sigma^(4/3)/r, r^(-1/3))  [hypothesengestuetzt, nicht datenangepasst]",
   "estimand": "Alle gestarteten, Burn-in-gueltigen Trajektorien (ITT); Z1 separat mit Best/Worst-Schranken",
-
   "convergence": {
     "dt_fine": 0.0001,
-    "factors": [1, 10, 100],
-    "M0": [0.5, 2.0],
-    "r": [0.0001, 0.001, 0.01],
-    "sigma": [0.01, 0.3],
+    "factors": [
+      1,
+      10,
+      100
+    ],
+    "M0": [
+      0.5,
+      2.0
+    ],
+    "r": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "sigma": [
+      0.01,
+      0.3
+    ],
     "n_rep": 20,
     "tol_status_mismatch": 0.01,
     "tol_ttip_p95_factor": 0.5,
     "tol_ttip_note": "p95 |T_tip(dt) - T_tip(dt/10)| <= factor * min(dT_obs ueber Gitter); gepoolt ueber 12 Konfigurationen x n_rep Pfade je Label",
     "rule": "groesstes dt mit dt <= 0.01/|X_floor|, gegen dt/10 verifiziert, mit mindestens einem konvergenten Label; Labels, die bei diesem dt die Toleranzen verfehlen, sind fuer die Auswahl gesperrt; ohne konvergentes Label Abbruch"
   },
-  "main": {"n_rep": 500},
-
+  "main": {
+    "n_rep": 500
+  },
   "selection": {
     "r6_sigma": "min",
     "max_r6_event_rate": 0.0,
     "max_mean_rejected_D1": 1.0,
     "max_z1_rate_D1": 0.02,
-    "tiebreak": ["kleinstes |X_escape| (flachste gueltige Schwelle)", "kleinstes dT_hold", "min mittlere n_rejected (D1)", "min z1_rate (D1)"],
+    "tiebreak": [
+      "kleinstes |X_escape| (flachste gueltige Schwelle)",
+      "kleinstes dT_hold",
+      "min mittlere n_rejected (D1)",
+      "min z1_rate (D1)"
+    ],
     "tiebreak_note": "Rangfolge gemaess Anker v0.3.4 (Vorschlag Claude, ausformuliert von Gemini, uebernommen von Fatih). Flag_Return_After_Confirm-Rate wird nur noch berichtet, nicht zur Auswahl genutzt."
   },
-
   "smoke": {
     "note": "Nur Funktionstest. Eigener Seed-Raum (split=smoke). Ergebnisse sind KEINE Evidenz.",
-    "generator_grid": {"M0": [1.0], "r": [0.0, 0.01], "sigma": [0.05, 0.3]},
+    "generator_grid": {
+      "M0": [
+        1.0
+      ],
+      "r": [
+        0.0,
+        0.01
+      ],
+      "sigma": [
+        0.05,
+        0.3
+      ]
+    },
     "T_stationary": 200.0,
     "main_n_rep": 6,
-    "convergence": {"M0": [1.0], "r": [0.01], "sigma": [0.3], "n_rep": 4}
+    "convergence": {
+      "M0": [
+        1.0
+      ],
+      "r": [
+        0.01
+      ],
+      "sigma": [
+        0.3
+      ],
+      "n_rep": 4
+    }
   }
 }
