@@ -2,9 +2,9 @@
   "spec_version": "P2 v1.0",
   "spec_file": "docs/P2_Spezifikation_v1.0.md",
   "spec_sha256": "7a8e58b76e6552328ac10a00928ed3d386e1975e7aec3369be7de7a6babb78a7",
-  "status": "PROPOSAL_NOT_FROZEN",
-  "frozen_by": "",
-  "frozen_at": "",
+  "status": "FROZEN",
+  "frozen_by": "Fatih",
+  "frozen_at": "2026-12-03",
   "note": "Werte aus P2_Spezifikation_v1.0.md. D1-D8 von Fatih an Claude delegiert und von Claude entschieden (2026-12-03). Freeze durch Fatih: status='FROZEN', frozen_by, frozen_at setzen. Danach keine Aenderung ohne neue Version. Der Code prueft spec_sha256 gegen die Spezifikationsdatei (LF-Zeilenenden).",
   "p1_reference": {
     "config": "config_p1.json",
