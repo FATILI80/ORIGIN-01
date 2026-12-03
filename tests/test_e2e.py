@@ -28,6 +28,9 @@ def tiny_config(frozen=True):
     c["main"]["n_rep"] = 3
     if frozen:
         c.update(status="FROZEN", frozen_by="E2E-Test", frozen_at="test")
+    else:
+        # unabhaengig vom Stand der echten config_p1.json (die seit 2026-12-03 eingefroren ist)
+        c.update(status="PROPOSAL_NOT_FROZEN", frozen_by="", frozen_at="")
     return c
 
 

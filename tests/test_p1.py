@@ -151,6 +151,14 @@ class TestStateMachine(unittest.TestCase):
 
     # --- Ende der Gemini-Tests ---
 
+    def test_separatrix_diag_direct_jump_to_floor(self):
+        """Audit A1 (Hinweis Gemini v0.3.4_r2): Direktsprung von oberhalb der Separatrix
+        auf X <= X_floor in einem Schritt setzt T_sep auf den Absorptionszeitpunkt."""
+        path = [1.0] * 5 + [-20.0]                    # M = 1 -> X_u = -1, Floor -10
+        row = scripted(path, T_end=1.0)[0]
+        self.assertAlmostEqual(row["T_sep"], 6 * DT)
+        self.assertAlmostEqual(row["T_absorb"], 6 * DT)
+
     def test_separatrix_diag(self):
         path = [1.0] * 5 + [-0.9] * 2 + [-1.1] * 10   # M = 1 -> X_u = -1
         row = scripted(path)[0]

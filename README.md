@@ -52,7 +52,7 @@ Ohne Freeze verweigert der Runner alles außer `--smoke`. Beim Start wird die Ko
 | Gemini B3 | Fehlt `r = 0`, bricht der Runner ab, statt das R6-Kriterium still zu bestehen |
 | Gemini B1, B4 | Kein Fehler (B1: Zufallsstrom ist unabhängig von der Paketgröße, getestet). Keine Änderung. |
 | Gemini 3.2 | Zwei Unit-Tests übernommen (U1/`NOT_APPLICABLE`; Absorption exakt bei `T_end`) |
-| To-Do 7 | 11 End-to-End-Tests: alle drei Stufen über die CLI, Determinismus bei 1 und 2 Prozessen, Manifest-Prüfsummen, Zeilenzahlen, Report-Struktur, Schranken-Konsistenz, fünf Sperren |
+| To-Do 7 | 11 End-to-End-Tests plus 1 Test der Auswahlregel (zusammen 12): alle drei Stufen über die CLI, Determinismus bei 1 und 2 Prozessen, Manifest-Prüfsummen, Zeilenzahlen, Report-Struktur, Schranken-Konsistenz, fünf Sperren |
 | Auswahlregel | Unter allen Kandidaten, die die Gates bestehen: 1. flachstes `X_escape`, 2. kürzestes `dT_hold`, 3. geringstes `mean_rejected_D1`, 4. geringste `z1_rate_D1`. Vorher entschied die Rastergrenze mit. Test: `TestSelectionRule`. |
 | Entscheidung 1B | `n_rep = 500`, `c_post = 8.0` |
 | Entscheidung 2A | Konvergenzregel wie implementiert (bereits in v0.3.3 enthalten) |
