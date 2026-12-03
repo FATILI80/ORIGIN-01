@@ -252,7 +252,7 @@ class TestFeatureStage(unittest.TestCase):
 
     def test_crlf_spec_accepted(self):
         spec = os.path.join(self.tmp, "docs", "P2_Spezifikation_v1.0.md")
-        b = open(spec, "rb").read().replace(b"\n", b"\r\n")
+        b = open(spec, "rb").read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         open(spec, "wb").write(b)
         p = self.run_stage()
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
