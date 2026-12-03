@@ -1,0 +1,297 @@
+{
+  "evidence": "P1 Dev-Lauf",
+  "r6_sigma": 0.01,
+  "candidates": [
+    {
+      "X_escape": -0.25,
+      "dT_hold": 0.1,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 6.10812162988493,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.38427336366142756,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -0.25,
+      "dT_hold": 0.2,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 8.44710656512313,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.29737112565586626,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -0.25,
+      "dT_hold": 0.25,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 9.324253710600923,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.26720166294461745,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -0.25,
+      "dT_hold": 0.5,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 12.67952637723053,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.17644020122248066,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -0.5,
+      "dT_hold": 0.1,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 3.450525029168287,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.16287109470524788,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -0.5,
+      "dT_hold": 0.2,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 4.243013500750042,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.1042578878137557,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -0.5,
+      "dT_hold": 0.25,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 4.506750375020834,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.08643710470836262,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -0.5,
+      "dT_hold": 0.5,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 5.236790932829602,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.03794799718903725,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -1.0,
+      "dT_hold": 0.1,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 1.1130555555555555,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.022003179650238475,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -1.0,
+      "dT_hold": 0.2,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 1.1691666666666667,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.005049284578696343,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -1.0,
+      "dT_hold": 0.25,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 1.1810555555555555,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.002,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": false
+    },
+    {
+      "X_escape": -1.5,
+      "dT_hold": 0.1,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 0.38805555555555554,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.00010810810810810811,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": true
+    },
+    {
+      "X_escape": -1.5,
+      "dT_hold": 0.2,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 0.38816666666666666,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.0,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": true
+    },
+    {
+      "X_escape": -1.5,
+      "dT_hold": 0.25,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 0.38816666666666666,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.0,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": true
+    },
+    {
+      "X_escape": -2.0,
+      "dT_hold": 0.1,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 0.15305555555555556,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.0,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": true
+    },
+    {
+      "X_escape": -2.0,
+      "dT_hold": 0.2,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 0.15305555555555556,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.0,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": true
+    },
+    {
+      "X_escape": -3.0,
+      "dT_hold": 0.1,
+      "r6_event_rate": 0.0,
+      "mean_rejected_D1": 0.025944444444444444,
+      "z1_rate_D1": 0.0,
+      "return_after_confirm_rate": 0.0,
+      "max_prevalence_shift_ext_D1": 0.0,
+      "prevalence_bounds_D1": [
+        1.0,
+        1.0
+      ],
+      "max_bounds_width_per_config_D1": 0.0,
+      "passes": true
+    }
+  ],
+  "chosen": {
+    "X_escape": -1.5,
+    "dT_hold": 0.1,
+    "r6_event_rate": 0.0,
+    "mean_rejected_D1": 0.38805555555555554,
+    "z1_rate_D1": 0.0,
+    "return_after_confirm_rate": 0.00010810810810810811,
+    "max_prevalence_shift_ext_D1": 0.0,
+    "prevalence_bounds_D1": [
+      1.0,
+      1.0
+    ],
+    "max_bounds_width_per_config_D1": 0.0,
+    "passes": true
+  },
+  "acceptance": {
+    "konvergenz": true,
+    "label_kandidat_gewaehlt": true,
+    "z1_bias_innerhalb_grenze": true,
+    "z1_schranken_ausgewiesen": true,
+    "praefix_pruefung": "bestanden (sonst waere der Hauptlauf mit Fehler abgebrochen)",
+    "P1_abgenommen": true
+  },
+  "frozen_after_P1": {
+    "X_escape": -1.5,
+    "dT_hold": 0.1,
+    "dT_int": 0.001,
+    "dT_obs_rule": "dT_obs = kappa * tau_return(M0) = kappa / (2*sqrt(M0)); in P1 nur protokolliert, keine Beobachtungsreihen gespeichert",
+    "kappa": 0.2,
+    "T_end_rule": "r>0: T_end = T_bif + c_post * r^(-1/3) + max(dT_hold); r=0: T_end = T_stationary",
+    "X_floor": -10.0,
+    "T_burn_in_rule": "25.0 * tau_return(M0)",
+    "delta_bif_rule": "max(dT_obs, sigma^(4/3)/r, r^(-1/3))  [hypothesengestuetzt, nicht datenangepasst]",
+    "estimand": "Alle gestarteten, Burn-in-gueltigen Trajektorien (ITT); Z1 separat mit Best/Worst-Schranken",
+    "z1_bias_limit": 0.01
+  }
+}

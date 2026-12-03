@@ -1,0 +1,24 @@
+{
+  "stage": "convergence",
+  "time_utc": "2026-12-03T11:13:28Z",
+  "argv": [
+    "p1_run.py",
+    "convergence"
+  ],
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.4.6",
+  "config": "C:\\Users\\User\\Desktop\\ORIGIN-01\\config_p1.json",
+  "sha256": {
+    "p1_kernel.py": "642905d00ec60597d4c67a0ee3dc81c1354482b6bc4d60c0a6b6af5f7632d8fb",
+    "p1_sim.py": "8227c172f2ad75fc586375ee4e4761f0a16373a080422945a8b9a8446c041f7b",
+    "p1_run.py": "a3c8c3f97ecd820bd9dd3901d1eab50f5897e4a69cb45408cf523ffd12b0172f",
+    "config": "84a0a31026d7e702300a1b1b858436a3c69816d88db9eb9bd6151cd222fbd6c0"
+  },
+  "numba": "0.68.1",
+  "verdict": "KONVERGIERT",
+  "chosen_dt": 0.001,
+  "split": "dev",
+  "smoke": false,
+  "runtime_s": 124.6
+}
