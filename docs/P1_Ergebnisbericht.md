@@ -43,6 +43,19 @@ Ohne Rauschen (σ = 0) passiert der Pfad die Bifurkation verzögert. Die klassis
 
 Die Übereinstimmung auf zwei Nachkommastellen stützt die Korrektheit von Integrator und Ereigniserkennung.
 
+**Zweite, unabhängige Prüfung: stationäres Rauschkippen gegen die Kramers-Rate** [BELEGT]
+Bei r = 0 kann das System nur durch Rauschen über die Barriere ΔU = (4/3)·M0^(3/2) entkommen. Die Kramers-Näherung (gültig für ΔU/D ≫ 1, D = σ²/2) gibt die Rate k = (√M0 / π) · exp(−ΔU/D) und damit die Wahrscheinlichkeit P = 1 − exp(−k·T) innerhalb von T = 5.000.
+
+| M0 | σ | ΔU/D | P nach Kramers | beobachtet (P1) |
+|---|---|---|---|---|
+| 0,5 | 0,3 | 10,5 | 3,1 % | 17/500 = 3,4 % (exaktes 95-%-KI 2,0–5,4 %) |
+| 1,0 | 0,3 | 29,6 | ≈ 2·10⁻¹⁰ | 0/500 |
+| 2,0 | 0,3 | 83,8 | ≈ 0 | 0/500 |
+
+Die beobachtete Rate liegt innerhalb des Konfidenzintervalls um den Kramers-Wert. Damit ist auch der stochastische Teil der Simulation an einem unabhängigen theoretischen Wert geprüft, allerdings nur in dieser einen Konfiguration. Die übrigen stochastischen Konfigurationen sind nur über die Konvergenzprüfung abgesichert.
+
+Quellen: H. A. Kramers (1940), *Physica* 7, 284–304; P. Hänggi, P. Talkner, M. Borkovec (1990), *Rev. Mod. Phys.* 62, 251–341. Zur verzögerten Passage durch die Sattel-Knoten-Bifurkation: N. Berglund, B. Gentz (2006), *Noise-Induced Phenomena in Slow-Fast Dynamical Systems*, Springer, doi:10.1007/1-84628-186-5.
+
 ## 4. Befunde für P2
 
 **B1 · Rauschinduziertes Kippen dominiert große Teile des Rasters.** [BELEGT, Deutung HYPOTHESE]
