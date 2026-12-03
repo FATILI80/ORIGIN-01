@@ -76,4 +76,29 @@ Bei langsamer Drift und mittlerem bis hohem Rauschen kippt das System oft lange 
 1. Audit dieses Berichts und des Codes v0.3.4_r2 durch Gemini.
 2. To-Do 6 (Abbildung von ΔT_obs auf das Integrationsgitter) und To-Do 8 (gemeinsame Stichprobe, Diagnoseklasse Z2) schließen.
 3. P2-Spezifikation: Auswertung getrennt nach Regime (B1), Fehlalarm-Exposition inkl. stationärer Ausbrüche (B2), Δ kontinuierlich (B5).
-4. Roadmap um Teil D ergänzen, Anker-Dokument aktualisieren (4 Korrekturen aus dem Zwischenstand).
+4. P2-Festlegungen (B1, B2, B5) zusammen mit To-Do 6 und To-Do 8 in Teil 3 der Roadmap und in die P2-Spezifikation aufnehmen; das kontinuierliche Δ wird vor dem P2-Lauf präregistriert. Zielbild als neuen Teil 4 der Roadmap ergänzen. Anker-Dokument aktualisieren (4 Korrekturen aus dem Zwischenstand).
+5. Audit Gemini vom 2026-12-03: Bericht konsistent, Freigabe-Empfehlung für den P1-Abschluss unter Vorbehalt der Rohartefakt-Prüfung. Rohartefakte liegen seitdem auch im Drive.
+
+## Anhang A · Alle 17 Label-Kandidaten (aus `selection_report.json`) [BELEGT]
+
+| X_escape | dT_hold | R6-Rate | mittl. verworfene Kand. (D1) | Z1-Rate (D1) | Rückkehr nach Bestätigung | max. Verschiebung (Verlängerung) | Z1-Schranken (D1) | Gates bestanden |
+|---|---|---|---|---|---|---|---|---|
+| -0.25 | 0.1 | 0.000 | 6.108 | 0.000 | 0.3843 | 0.000 | [1.000; 1.000] | nein |
+| -0.25 | 0.2 | 0.000 | 8.447 | 0.000 | 0.2974 | 0.000 | [1.000; 1.000] | nein |
+| -0.25 | 0.25 | 0.000 | 9.324 | 0.000 | 0.2672 | 0.000 | [1.000; 1.000] | nein |
+| -0.25 | 0.5 | 0.000 | 12.680 | 0.000 | 0.1764 | 0.000 | [1.000; 1.000] | nein |
+| -0.5 | 0.1 | 0.000 | 3.451 | 0.000 | 0.1629 | 0.000 | [1.000; 1.000] | nein |
+| -0.5 | 0.2 | 0.000 | 4.243 | 0.000 | 0.1043 | 0.000 | [1.000; 1.000] | nein |
+| -0.5 | 0.25 | 0.000 | 4.507 | 0.000 | 0.0864 | 0.000 | [1.000; 1.000] | nein |
+| -0.5 | 0.5 | 0.000 | 5.237 | 0.000 | 0.0379 | 0.000 | [1.000; 1.000] | nein |
+| -1.0 | 0.1 | 0.000 | 1.113 | 0.000 | 0.0220 | 0.000 | [1.000; 1.000] | nein |
+| -1.0 | 0.2 | 0.000 | 1.169 | 0.000 | 0.0050 | 0.000 | [1.000; 1.000] | nein |
+| -1.0 | 0.25 | 0.000 | 1.181 | 0.000 | 0.0020 | 0.000 | [1.000; 1.000] | nein |
+| -1.5 | 0.1 | 0.000 | 0.388 | 0.000 | 0.0001 | 0.000 | [1.000; 1.000] | ja |
+| -1.5 | 0.2 | 0.000 | 0.388 | 0.000 | 0.0000 | 0.000 | [1.000; 1.000] | ja |
+| -1.5 | 0.25 | 0.000 | 0.388 | 0.000 | 0.0000 | 0.000 | [1.000; 1.000] | ja |
+| -2.0 | 0.1 | 0.000 | 0.153 | 0.000 | 0.0000 | 0.000 | [1.000; 1.000] | ja |
+| -2.0 | 0.2 | 0.000 | 0.153 | 0.000 | 0.0000 | 0.000 | [1.000; 1.000] | ja |
+| -3.0 | 0.1 | 0.000 | 0.026 | 0.000 | 0.0000 | 0.000 | [1.000; 1.000] | ja |
+
+Rückkehr-Rate gepoolt über D1 und stationäre Läufe. Gewählt nach Rangfolge: −1,5 / 0,1.
