@@ -1,6 +1,6 @@
 # ORIGIN-01 · P2-Vorbedingungen (To-Do 6 und To-Do 8)
 
-**Status:** Entwurf v2 nach Audit Gemini (2026-12-03) · E-V1 entschieden, E-V2 und E-V7 vorläufig (Annahme, Bestätigung durch Fatih offen) · keine Codefreigabe für P2
+**Status:** Entwurf v2 nach Audit Gemini (2026-12-03) · E-V1, E-V2 und E-V7 entschieden (Fatih, 2026-12-03) · keine Codefreigabe für P2
 **Entwurf:** Claude (Programmierer), auf Basis von P1-Bericht (Befunde B1–B5) und Geminis Audit vom 2026-12-03
 **Zweck:** Festlegung der Schnittstelle zwischen dem eingefrorenen P1-Stand und dem P2-Indikatorlauf. Die P2-Spezifikation selbst (Indikatoren, Fenster, Baselines, Metriken) folgt in einem eigenen Dokument.
 
@@ -30,7 +30,7 @@
 - **Validation / Test:** neue Seeds (Split 1 bzw. 2), erzeugt mit unverändertem P1-Code und eingefrorener Ereignis-Definition. Labels werden dort nur berechnet, nicht ausgewählt.
 - D2 und K2/K3 bleiben ausgeschlossen.
 - Seed-Ableitung: `SeedSequence(master_seed, spawn_key = (Stufe, Split, cfg_idx, rep))`. P1 nutzt Stufe 1 (Konvergenz) und Stufe 2 mit Split 0 (Dev). Die Z1-Verlängerung hat **keine** eigene Stufe, sie verwendet denselben Seed wie der Dev-Pfad (Präfix-Eigenschaft). Validation und Test laufen auf Stufe 2 mit Split 1 bzw. 2, ihre Schlüssel sind damit verschieden von allen P1-Schlüsseln. Der P2-Code prüft das zusätzlich mit einem Test (Audit Gemini).
-- **E-V2 vorläufig (Annahme):** je 200 Pfade pro Konfiguration für Validation und Test (9.600 je Split). Empfehlung von Claude und Gemini. Bestätigung durch Fatih offen.
+- **E-V2 entschieden (Fatih, 2026-12-03):** je 200 Pfade pro Konfiguration für Validation und Test (9.600 je Split).
 
 ## V3 · Gemeinsame Stichprobe beim Burn-in (To-Do 8a) [BELEGT aus P1]
 - Für das gewählte Label gab es in P1 **keinen einzigen** Burn-in-Verwurf. Für die Hauptauswertung von P2 stellt sich die Frage daher nicht.
@@ -64,13 +64,13 @@ Gruppen aus dem P1-Anteil der Ereignisse vor T_bif (U2), ermittelt nur aus Label
 ## V7 · Δ als kontinuierliche Größe (aus B5) – vorab festgelegt
 - Zusätzlich zur U1/U2-Klasse wird die Trefferquote in festen Δ-Klassen berichtet (Zeiteinheiten):
   `(−∞, −1000]`, `(−1000, −100]`, `(−100, −10]`, `(−10, +10]`, `(+10, +∞)`.
-- **E-V7 vorläufig (Annahme):** Klassengrenzen wie oben. Empfehlung von Claude und Gemini. Bestätigung durch Fatih offen. Sie müssen vor dem P2-Lauf eingefroren sein.
+- **E-V7 entschieden (Fatih, 2026-12-03):** Klassengrenzen wie oben.
 
 ## Entscheidungen (Fatih)
 | ID | Frage | Stand |
 |---|---|---|
 | E-V1 | Burn-in als Vorgeschichte für Fenster? | **entschieden: nein** (Fatih, 2026-12-03) |
-| E-V2 | Pfade je Konfiguration für Validation/Test | vorläufig je 200, Bestätigung offen |
-| E-V7 | Δ-Klassengrenzen | vorläufig wie in V7, Bestätigung offen |
+| E-V2 | Pfade je Konfiguration für Validation/Test | **entschieden: je 200** (Fatih, 2026-12-03) |
+| E-V7 | Δ-Klassengrenzen | **entschieden: wie in V7** (Fatih, 2026-12-03) |
 
 Nach Audit und Entscheidungen folgt die eigentliche P2-Spezifikation: Indikatoren AC(1), SampEn, AIS, Fensterlänge W, Warnschwelle θ, H_warn, ΔT_min, Baselines und Metriken.
