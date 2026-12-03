@@ -1,76 +1,102 @@
-# ORIGIN-01 · Stufe P2 · Spezifikation (Entwurf v0.1)
+# ORIGIN-01 · Stufe P2 · Spezifikation (v1.0-Entwurf, vor Freeze)
 
-**Status:** Entwurf · Audit durch Gemini ausstehend · Entscheidungen D1–D8 durch Fatih offen · **keine Codefreigabe**
-**Entwurf:** Claude (Programmierer) · **Grundlage:** Spezifikation v0.3.3, Anker v0.3.4, P1-Bericht (B1–B5), `P2_Vorbedingungen.md` (E-V1, E-V2, E-V7 entschieden)
-**Kennzeichnung:** [QUELLE] = aus Literatur · [FESTLEGUNG] = Designentscheidung · [VORSCHLAG] = noch zu entscheiden
+**Status:** v1.0-Entwurf · D1–D8 entschieden · Audit-Befunde P2-A1 bis P2-A5 eingearbeitet · Schlussprüfung durch Gemini ausstehend · **keine Codefreigabe, kein Freeze**
+**Entwurf:** Claude (Programmierer) · **Grundlage:** Spezifikation v0.3.3, Anker v0.3.4, P1-Bericht (B1–B5), `P2_Vorbedingungen.md` (V1–V7 entschieden), Gemini-Audit zu v0.1
+**Kennzeichnung:** [QUELLE] = aus Literatur · [FESTLEGUNG] = Designentscheidung · [BERECHNET] = aus Konfiguration nachgerechnet
+**Entscheidungen D1–D8:** von Fatih am 2026-12-03 an Claude delegiert und von Claude getroffen (Abschnitt 8). Fatih kann jede davon vor dem Freeze ändern. Den Freeze von `config_p2.json` nimmt Fatih selbst vor.
 
-## 0. Forschungsfrage und Hypothesen (aus v0.3.3, unverändert)
-- **H-ZP1a:** Der kombinierte Merkmalsvektor (B5) erreicht in mindestens einer Regime-Gruppe bei gleichem Fehlalarm-Budget eine um mindestens ΔAUC_min höhere ROC-AUC als die beste einfache Baseline (Zeit B1a, Varianz B1b, AC(1) B2).
-- **H-ZP1b:** Nichtlineare Maße (SampEn, AIS nach KSG) liefern gegenüber dem Gauß-Proxy für AIS und AC(1) einen Beitrag, der auf linear erhaltenden Surrogaten verschwindet.
+## 0. Forschungsfrage und Hypothesen
+- **H-ZP1a:** Der kombinierte Merkmalsvektor (B5) erreicht in mindestens einer Regime-Gruppe (G-D, G-M, G-R) eine um mindestens ΔAUC_min höhere ROC-AUC als die beste einfache Baseline (Zeit B1a, Varianz B1b, AC(1) B2).
+- **H-ZP1b:** Nichtlineare Maße (SampEn B4a, AIS-KSG B4b) liefern gegenüber AC(1) und dem Gauß-Proxy für AIS einen Vorteil, der auf IAAFT-Surrogaten um mindestens ΔAUC_min schrumpft (Vorteil stammt aus Nichtlinearität).
 - Beide Hypothesen dürfen scheitern. Ein Nullbefund ist ein gültiges Ergebnis.
 
 ## 1. Daten
-- Beobachtungsreihen nach V1 (`P2_Vorbedingungen.md`): `n_obs = round(κ·τ_return(M0)/ΔT_int)`, κ = 0,2 (Haupt), 0,5 (Sensitivität), Beobachtung ab T = 0, kein Burn-in als Vorgeschichte, Ende bei `min(T_end, T_absorb)`.
+- Beobachtungsreihen nach V1: `n_obs = round(κ·τ_return(M0)/ΔT_int)`, κ = 0,2 (Haupt), 0,5 (Sensitivität), Beobachtung ab T = 0, Ende bei `min(T_end, T_absorb)`.
+- ΔT_obs [BERECHNET]: 0,141 (M0 = 0,5), 0,100 (M0 = 1), 0,071 (M0 = 2).
 - Dev: P1-Pfade (Labels übernommen). Validation/Test: je 200 Pfade pro Konfiguration, neue Seeds (V2).
 - Ereignis-Definition fest: `X_escape = −1,5`, `ΔT_hold = 0,1`.
 
 ## 2. Indikatoren (kausal, gleitendes Fenster aus W Beobachtungen)
 Alle Werte zum Zeitpunkt T_obs nutzen nur die letzten W Beobachtungen ≤ T_obs.
-- **Trendbereinigung [FESTLEGUNG]:** Im Fenster wird eine lineare Ausgleichsgerade abgezogen (nur Fensterdaten). Als Sensitivität wird zusätzlich ohne Trendbereinigung gerechnet (Pflicht aus v0.2 für AC(1)).
+- **Trendbereinigung [FESTLEGUNG]:** lineare Ausgleichsgerade im Fenster abgezogen. Sensitivität: ohne Trendbereinigung.
 - **Varianz (B1b):** Stichprobenvarianz der Residuen.
 - **AC(1) (B2):** Lag-1-Korrelation der Residuen.
-- **AIS, Gauß-Proxy (B3):** `−½·ln(1 − ρ₁²)` aus AC(1). Zusätzlich Schiefe und Kurtosis als B3b.
-- **SampEn (B4a):** m = 2, Toleranz r = 0,2 · Standardabweichung der Residuen im Fenster [FESTLEGUNG, verbreitete Standardwahl]. Verfahren nach Richman & Moorman (2000) [QUELLE]. Ohne Treffer der Länge m+1 ist der Wert undefiniert: dann keine Warnung, der Anteil solcher Fenster wird berichtet.
-- **AIS, KSG (B4b):** Vergangenheitslänge k = 1, Schätzer nach Kraskov, Stögbauer, Grassberger (2004) mit 4 Nachbarn, Maximumsnorm [QUELLE].
-- **Normalform-Fit (erweiterte Baseline):** Kleinste-Quadrate-Schätzung von m̂ aus `x_{n+1} − x_n ≈ (m − x_n²)·ΔT_obs` im Fenster; Score = −m̂.
-- **Gestrichen mit Begründung:** AR(1)-α-Schätzer (bei Lag 1 praktisch identisch mit AC(1), wäre eine doppelte Baseline). TIPMOC (keine geprüfte Implementierung verfügbar; wird nachgeholt, sobald eine Referenzimplementierung vorliegt).
+- **AIS, Gauß-Proxy (B3):** `−½·ln(1 − ρ₁²)` aus AC(1).
+- **Schiefe, Kurtosis (B3b, sekundär):** der Residuen. Nur beschreibend berichtet, nicht Teil einer Testfamilie.
+- **SampEn (B4a):** m = 2, Toleranz r = 0,2 · SD der Residuen [FESTLEGUNG, verbreitete Standardwahl], Verfahren nach Richman & Moorman (2000) [QUELLE]. Ohne Treffer der Länge m+1 undefiniert: keine Warnung, Anteil wird berichtet.
+- **AIS, KSG (B4b):** Vergangenheitslänge k = 1, Verzögerung τ = 1 Beobachtungsschritt, Schätzer nach Kraskov, Stögbauer, Grassberger (2004), 4 Nachbarn, Maximumsnorm [QUELLE].
+- **Normalform-Fit (erweiterte Baseline):** Kleinste Quadrate für m̂ aus `x_{n+1} − x_n ≈ (m − x_n²)·ΔT_obs`; Score = −m̂.
+- **Null-Baseline B0 (aus v0.3.3, P2-A5):** Zufallswarnung. An jedem Auswertungspunkt wird mit Wahrscheinlichkeit p gewarnt, p je Gruppe auf Dev so gewählt, dass das Fehlalarm-Budget α erreicht wird. Fester Seed. Für die AUC hat B0 den Erwartungswert 0,5.
+- **Gestrichen mit Begründung:** AR(1)-α (bei Lag 1 praktisch identisch mit AC(1)). TIPMOC (keine geprüfte Implementierung).
 
-## 3. Scores und Warnungen
-- **Score [FESTLEGUNG]:** `S(T_obs) = Vorzeichen · (I(T_obs) − I_ref)` mit I_ref = Wert im ersten vollständigen Fenster des Pfades.
-- **Vorzeichen vorab festgelegt** und nach Ergebnissen nicht mehr umgedreht: +1 für Varianz, AC(1), AIS (beide), −m̂; −1 für SampEn (erwartet: regelmäßiger vor dem Kippen). Zeigt sich in Dev die Gegenrichtung, ist das ein Befund und wird nicht korrigiert.
+## 3. Scores (P2-A3)
+- **Skalenfreie Indikatoren ohne Pfad-Referenz [FESTLEGUNG]:** AC(1), beide AIS, SampEn, −m̂ gehen direkt als Score ein: `S = Vorzeichen · I(T_obs)`. Begründung: Durch die Wahl ΔT_obs = κ·τ_return ist die stationäre AC(1) ≈ e^(−κ) für alle M0 gleich; SampEn arbeitet mit relativer Toleranz; m̂ ist eine physikalische Größe. Eine Pfad-Referenz würde nur Schätzrauschen hinzufügen (Varianz der Differenz zweier unabhängiger Schätzungen ist doppelt so groß).
+- **Varianz mit Pfad-Referenz:** `S = ln(Var(T_obs) / Var_ref)`, Var_ref = erstes vollständiges Fenster. Begründung: Die Varianz skaliert mit σ²/√M0, σ variiert innerhalb einer Gruppe um bis zu Faktor 10 (Varianz Faktor 100), und der Beobachter kennt σ nicht. Das zusätzliche Referenzrauschen wird in Kauf genommen und dokumentiert.
+- **Sensitivität:** alle Indikatoren mit Referenz (Differenz zum ersten vollständigen Fenster).
+- **Vorzeichen vorab fest (D8):** +1 für Varianz, AC(1), beide AIS, −m̂, Kurtosis; −1 für SampEn und Schiefe. Bei Schiefe und Kurtosis ist das eine Festlegung ohne gesicherte Literaturrichtung für dieses Modell; deshalb nur sekundär. Gegenrichtung in Dev ist ein Befund, keine Korrektur.
 - **Zeit-Baseline B1a:** Score = T_obs.
-- **Kombination B5:** logistische Regression auf [AC(1), SampEn, AIS-KSG], trainiert ausschließlich auf Dev-Fenstern.
-- **Warnung:** `W(T_obs) = 1`, wenn `S > θ`. θ wird je Verfahren auf Dev so gewählt, dass die Fehlalarmrate dem Budget α entspricht (Budget-Parität, D4). Warnepisoden und Treffer-Regel wie in v0.3.3.
-- **Auswertungsraster:** Indikatoren werden an jedem s-ten Beobachtungspunkt berechnet (D7), aus Laufzeitgründen bei langen Pfaden.
+- **Kombination B5:** logistische Regression auf [AC(1), SampEn, AIS-KSG], nur auf Dev-Fenstern trainiert, je Regime-Gruppe und H_warn.
 
-## 4. Fenster-Labels und Metriken
-- **Positiv:** `T_obs ∈ [T_tip − H_warn, T_tip − ΔT_min]`.
-- **Negativ:** `T_obs < T_tip − H_warn` auf Ereignispfaden sowie alle Fenster auf ereignisfreien Pfaden bis `T_end − (H_warn + ΔT_hold)`.
-- **Ausgeschlossen:** `T_obs > T_tip − ΔT_min`.
-- **Fehlalarm-Exposition:** wie in V6, Ende bei `max(0, T_tip − H_warn)`.
-- **Metriken je Regime-Gruppe (G-D, G-M, G-R, G-S) und je Zelle:** ROC-AUC und PR-AUC auf Fenster-Ebene; Trefferquote, Fehlalarme pro Zeiteinheit und Verteilung der Vorwarnzeit bei Budget-Parität; Trefferquote je Δ-Klasse (E-V7).
-- **Unsicherheit:** gepaarter Bootstrap über Pfade (nicht über Fenster), 2.000 Wiederholungen, 95-%-Intervalle.
-- **Entscheidungsregel H-ZP1a:** Verfahren A ist in Gruppe G besser als B, wenn ΔAUC ≥ ΔAUC_min (D5) und die untere Grenze des 95-%-Intervalls > 0 ist. Primäre Testfamilie: B5 gegen die beste der Baselines B1a, B1b, B2 in G-D, G-M und G-R (3 Tests, Holm-Korrektur).
-- **H-ZP1b:** gleicher Vergleich B4 gegen B3 bzw. B2; zusätzlich auf phasenrandomisierten Surrogaten, die die lineare Autokorrelation erhalten. Bleibt der Vorteil auf Surrogaten bestehen, stammt er nicht aus Nichtlinearität.
+## 4. Warnungen und Episoden (P2-A1, P2-A2)
+- **Auswertungsraster:** Indikatoren an jedem s-ten Beobachtungspunkt (D7, s = 20). ΔT_eval [BERECHNET]: 2,82 / 2,00 / 1,42 Zeiteinheiten für M0 = 0,5 / 1 / 2.
+- **Warnung:** `W(T_eval) = 1`, wenn `S > θ`.
+- **Schwelle θ [FESTLEGUNG]:** je Verfahren, je Regime-Gruppe (einschließlich G-S) und je H_warn auf Dev kalibriert: kleinstes θ, bei dem die Fehlalarmrate ≤ α ist. Begründung: Bei einem globalen θ würde die rauschstarke Gruppe das Budget verbrauchen. **Einschränkung:** Die Gruppenzuordnung setzt Wissen über r und σ voraus, das ein realer Beobachter nicht hat. Der Vorteil gilt für alle Verfahren gleich; er wird im Bericht genannt. Wird α in einer Gruppe auch beim kleinsten θ unterschritten, wird das berichtet.
+- **Episode:** Folge von Auswertungspunkten mit W = 1 auf dem Auswertungsraster. **Lückentoleranz 1 Auswertungsschritt** [FESTLEGUNG]: Ein einzelner Aussetzer trennt keine Episode. Sensitivität: Lückentoleranz 0.
+- **Fehlalarm:** eine Episode, die vor `T_tip − H_warn` beginnt (bzw. auf ereignisfreien Pfaden irgendwo innerhalb der Exposition).
+- **Treffer:** mindestens ein Auswertungspunkt in `[T_tip − H_warn, T_tip − ΔT_min]` mit W = 1.
+- **Episode über die Grenze [FESTLEGUNG]:** Beginnt eine Episode vor `T_tip − H_warn` und reicht ins Zielintervall, zählt sie als **ein Fehlalarm und ein Treffer**. Begründung: Eine Dauerwarnung soll nicht als rechtzeitig belohnt werden, ohne ihren Fehlalarm zu bezahlen.
+- **Vorwarnzeit:** `T_tip −` erster Auswertungspunkt im Zielintervall mit W = 1.
+- **Fehlalarm-Exposition (aus V6, ausgeschrieben):** `max(0, T_tip − H_warn)` bei Ereignis-Pfaden, `max(0, T_cand − H_warn)` bei Z1-Pfaden, `T_end − (H_warn + ΔT_hold)` bei ereignisfreien Pfaden. Fehlalarmrate = Fehlalarm-Episoden / Exposition.
 
-## 5. Kippen vor voller Fensterfüllung
-- Ein Ereignis heißt **nicht bewertbar**, wenn `T_tip − ΔT_min` vor dem ersten vollständigen Fenster liegt.
-- Häufigkeit je Zelle wird berichtet. Behandlung in der Primärauswertung: D6.
+## 5. Fenster-Labels und Metriken
+- **Positiv:** `T_eval ∈ [T_tip − H_warn, T_tip − ΔT_min]`.
+- **Negativ:** `T_eval < T_tip − H_warn` auf Ereignispfaden sowie alle Auswertungspunkte auf ereignisfreien Pfaden bis `T_end − (H_warn + ΔT_hold)`.
+- **Ausgeschlossen:** `T_eval > T_tip − ΔT_min`.
+- **Gewichtung der AUC [FESTLEGUNG, ergänzt von Claude]:** Pfade mit r = 1e-4 haben bis zu ~14.000 Auswertungspunkte, Pfade mit r = 1e-2 nur ~20–150 [BERECHNET]. Ungewichtet würde die gepoolte Gruppen-AUC fast nur die langsamen Zellen messen. Deshalb gewichtete ROC-AUC: Positive und Negative getrennt so gewichtet, dass jede Zelle gleiches Gewicht hat und innerhalb der Zelle jeder Pfad gleiches Gewicht. Ungewichtete AUC als Sensitivität.
+- **Metriken je Gruppe (G-D, G-M, G-R, G-S getrennt) und je Zelle:** ROC-AUC und PR-AUC; bei Budget-Parität Trefferquote, Fehlalarme pro Zeiteinheit, Verteilung der Vorwarnzeit; Trefferquote je Δ-Klasse (E-V7).
+- **Unsicherheit:** gepaarter Bootstrap über Pfade (Ziehen innerhalb jeder Zelle), 2.000 Wiederholungen, 95-%-Intervalle.
 
-## 6. Verwendung der Splits
-- **Dev:** Wahl von W (aus der Kandidatenmenge D1), θ, Gewichte für B5.
-- **Validation:** einmalige Prüfung der Dev-Festlegungen. Keine erneute Auswahl.
-- **Test:** einmalige Endauswertung nach Einfrieren von `config_p2.json`.
+## 6. Entscheidungsregeln und Testfamilien (P2-A4)
+- **H-ZP1a:** B5 ist in Gruppe G besser, wenn ΔAUC (B5 − beste von B1a, B1b, B2) ≥ ΔAUC_min und die untere 95-%-Grenze > 0 ist. **Testfamilie:** 3 Gruppen (G-D, G-M, G-R) × 2 Warnhorizonte = **6 Tests, Holm-Korrektur**.
+- **H-ZP1b:** Für B4a und B4b je gegen die bessere von B2 und B3:
+  - (a) Originaldaten: ΔAUC ≥ ΔAUC_min, untere Grenze > 0.
+  - (b) Surrogatkontrolle: `ΔAUC_orig − ΔAUC_surr ≥ ΔAUC_min`, untere Grenze > 0 (gepaarter Bootstrap).
+  - Gestützt nur, wenn (a) und (b) gelten. **Testfamilie:** 2 Indikatoren × 3 Gruppen × 2 Warnhorizonte = **12 Tests, Holm-Korrektur** (für (a) und (b) jeweils getrennt).
+- **Surrogate [QUELLE]:** IAAFT nach Schreiber & Schmitz (1996). Erhält das Leistungsspektrum und die exakte Randverteilung; eine reine Phasenrandomisierung würde eine Gauß-Verteilung erzwingen und schiefe Randverteilungen als „Nichtlinearität" erscheinen lassen. Anwendung je Fenster auf die trendbereinigten Residuen, 1 Surrogat pro Fenster, höchstens 100 Iterationen oder bis sich die Rangfolge nicht mehr ändert. Fester Seed.
+- **G-S** dient nur als Fehlalarm-Referenz und ist nicht Teil der Testfamilien.
 
-## 7. Entscheidungen für Fatih (vor dem Freeze)
-| ID | Frage | Vorschlag | Begründung |
-|---|---|---|---|
-| D1 | Kandidaten für die Fensterlänge W (Beobachtungspunkte) | {100, 200, 400}, Wahl je Verfahren auf Dev | deckt kurze und lange Fenster ab; Auswahl nur auf Dev |
-| D2 | Warnhorizont H_warn (Zeiteinheiten) | zwei feste Varianten: 20 und 200 | 20 passt zu schnellen Driftzellen (Kippen ≈ 60 nach T = 0), 200 zu langsamen |
-| D3 | Mindestvorlauf ΔT_min | 1 Zeiteinheit (≈ 7–14 Beobachtungen) | eine Warnung unmittelbar vor dem Kippen ist wertlos |
-| D4 | Fehlalarm-Budget α | 1 Fehlalarm-Episode pro 1.000 Zeiteinheiten | gleiches Budget für alle Verfahren |
-| D5 | Mindesteffekt ΔAUC_min | 0,05 | spürbarer Unterschied; **kein Literaturstandard**, reine Festlegung |
-| D6 | nicht bewertbare Ereignisse | primär als verpasst gezählt, zusätzlich Auswertung ohne sie | konservativ, passt zum ITT-Estimand aus P1 |
-| D7 | Auswertungsraster s | jeder 20. Beobachtungspunkt | Laufzeit; die Auflösung bleibt deutlich feiner als H_warn |
-| D8 | Vorzeichen der Scores | wie in Abschnitt 3 | vorab festgelegt, kein späteres Umdrehen |
+## 7. Kippen vor voller Fensterfüllung, Splits, Einschränkungen
+- **Nicht bewertbar:** `T_tip − ΔT_min` liegt vor dem ersten vollständigen Fenster. Häufigkeit je Zelle wird berichtet. Behandlung: D6.
+- **W-Wahl:** je Verfahren, je Gruppe und je H_warn auf Dev. Da nicht bewertbare Ereignisse als verpasst zählen, bestraft die Dev-Auswahl zu lange Fenster automatisch.
+- **Splits:** Dev für W, θ, B0-p und B5-Gewichte. Validation: einmalige Prüfung, keine neue Auswahl. Test: einmalige Endauswertung nach Freeze.
+- **Einschränkung K2 (aus v0.3.3, P2-A5):** Szenarien mit subkritischer Drift (K2) sind ausgeschlossen. Die Fehlalarmrate wird daher ohne Systeme geschätzt, die sich der Bifurkation nähern, ohne sie zu überschreiten. In solchen Systemen kann sie höher liegen. Dieser Hinweis steht verbindlich im P2-Bericht.
 
-## 8. Literaturstand zur Label-Sensitivität (erste Suche, unvollständig)
-- Eine erste Websuche fand keine Arbeit, die systematisch misst, wie die Frühwarn-Güte von der Definition des Kipp-Zeitpunkts abhängt. Das ist **kein Nachweis**, dass es keine gibt.
-- Eine Arbeit zu Klima-Netzwerken betont, dass die genaue Definition des Kipp-Intervalls für die Analyse von Kippdetektion und die Robustheit der Frühwarnsignale wichtig ist (arXiv:2407.18727).
-- Vor jedem Neuheitsanspruch: systematische Suche mit den Begriffen aus `Literatur_Vergleichsmatrix.md`.
+## 8. Entscheidungen D1–D8 (getroffen 2026-12-03, delegiert von Fatih)
+| ID | Entscheidung | Begründung |
+|---|---|---|
+| D1 | W ∈ {100, 200, 400}, Wahl je Verfahren, Gruppe und H_warn auf Dev | W = 400 ist in schnellen Zellen nahezu nutzlos (bei M0 = 0,5 erst bei T = 56,4 gefüllt, Kippen bei ≈ 60,2) und wird dort durch die Dev-Auswahl verdrängt; in langsamen Zellen kann es nützen. Kein Ausschluss vorab nötig. |
+| D2 | H_warn ∈ {20, 200}, beide primär | Kippzeiten [BERECHNET]: schnelle Zellen ≈ 60–210, mittlere ≈ 523–2.023, langsame ≈ 5.050–20.050 |
+| D3 | ΔT_min = 1 | entspricht 7–14 Beobachtungen |
+| D4 | α = 1 Fehlalarm-Episode pro 1.000 Zeiteinheiten, θ je Gruppe | siehe Abschnitt 4 |
+| D5 | ΔAUC_min = 0,05 | **kein Literaturstandard**, reine Festlegung |
+| D6 | nicht bewertbar = verpasst (primär), Auswertung ohne sie als Sensitivität | konservativ, ITT wie in P1 |
+| D7 | s = 20 | ΔT_eval 1,4–2,8 ≪ H_warn |
+| D8 | Vorzeichen wie Abschnitt 3 | kein nachträgliches Umdrehen |
 
-## 9. Quellen
+## 9. Korrekturen am Gemini-Audit zu v0.1 (zur Nachvollziehbarkeit)
+- P2-A2, Exposition: V6 in `P2_Vorbedingungen.md` enthält bereits `max(0, T_tip − H_warn)`; v0.1 verwies korrekt darauf. Jetzt zusätzlich ausgeschrieben.
+- P2-A3, „fast alle Pfade unbewertbar": Bei M0 = 0,5, r = 0,01, W = 400 ist das erste Fenster bei T = 56,4 gefüllt; driftgetriebene Pfade kippen bei ≈ 60,2, also bleibt `T_tip − 1 = 59,2` bewertbar, aber mit nur ≈ 1 Auswertungspunkt. Die Schlussfolgerung (W = 400 dort nutzlos) stimmt, die Begründung war überzogen. Für (1e-2, σ = 0,3) mit vielen frühen Rausch-Kipps trifft sie eher zu.
+- D2, Kippzeiten: schnelle Zellen ≈ 60–210 (nicht 60–123), mittlere ab ≈ 523 (nicht 550).
+- Ergänzt von Claude: AUC-Gewichtung (Abschnitt 5); Testfamilie über beide Warnhorizonte (Abschnitt 6).
+
+## 10. Literaturstand zur Label-Sensitivität (erste Suche, unvollständig)
+- Keine Arbeit gefunden, die systematisch misst, wie die Frühwarn-Güte von der Definition des Kipp-Zeitpunkts abhängt. **Kein Nachweis**, dass es keine gibt.
+- arXiv:2407.18727 betont die Bedeutung der Definition des Kipp-Intervalls für Kippdetektion und Robustheit von Frühwarnsignalen.
+- Vor jedem Neuheitsanspruch: systematische Suche (Begriffe in `Literatur_Vergleichsmatrix.md`).
+
+## 11. Quellen
 - Richman, J. S., Moorman, J. R. (2000), *Am. J. Physiol. Heart Circ. Physiol.* 278, H2039–H2049.
 - Kraskov, A., Stögbauer, H., Grassberger, P. (2004), *Phys. Rev. E* 69, 066138.
-- Lizier, J. T., Prokopenko, M., Zomaya, A. Y. (2012), *Information Sciences* 208, 39–54 (AIS).
+- Lizier, J. T., Prokopenko, M., Zomaya, A. Y. (2012), *Information Sciences* 208, 39–54.
+- Schreiber, T., Schmitz, A. (1996), *Phys. Rev. Lett.* 77, 635–638 (IAAFT).
 - Bury, T. M. et al. (2021), *PNAS* 118(39), doi:10.1073/pnas.2106140118.
