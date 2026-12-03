@@ -1,6 +1,6 @@
-# ORIGIN-01 · Stufe P2 · Spezifikation (v1.0-Entwurf, vor Freeze)
+# ORIGIN-01 · Stufe P2 · Spezifikation v1.0
 
-**Status:** v1.0-Entwurf · D1–D8 entschieden · Audit-Befunde P2-A1 bis P2-A5 eingearbeitet · Schlussprüfung durch Gemini ausstehend · **keine Codefreigabe, kein Freeze**
+**Status:** v1.0 · D1–D8 entschieden · Audit-Befunde P2-A1 bis P2-A5 eingearbeitet · Schlussprüfung Gemini: Freigabe-Empfehlung, zwei Präzisierungen (P2-A6, P2-A7) eingearbeitet · **Freeze von `config_p2.json` durch Fatih ausstehend, vorher keine Codefreigabe**
 **Entwurf:** Claude (Programmierer) · **Grundlage:** Spezifikation v0.3.3, Anker v0.3.4, P1-Bericht (B1–B5), `P2_Vorbedingungen.md` (V1–V7 entschieden), Gemini-Audit zu v0.1
 **Kennzeichnung:** [QUELLE] = aus Literatur · [FESTLEGUNG] = Designentscheidung · [BERECHNET] = aus Konfiguration nachgerechnet
 **Entscheidungen D1–D8:** von Fatih am 2026-12-03 an Claude delegiert und von Claude getroffen (Abschnitt 8). Fatih kann jede davon vor dem Freeze ändern. Den Freeze von `config_p2.json` nimmt Fatih selbst vor.
@@ -24,6 +24,7 @@ Alle Werte zum Zeitpunkt T_obs nutzen nur die letzten W Beobachtungen ≤ T_obs.
 - **AIS, Gauß-Proxy (B3):** `−½·ln(1 − ρ₁²)` aus AC(1).
 - **Schiefe, Kurtosis (B3b, sekundär):** der Residuen. Nur beschreibend berichtet, nicht Teil einer Testfamilie.
 - **SampEn (B4a):** m = 2, Toleranz r = 0,2 · SD der Residuen [FESTLEGUNG, verbreitete Standardwahl], Verfahren nach Richman & Moorman (2000) [QUELLE]. Ohne Treffer der Länge m+1 undefiniert: keine Warnung, Anteil wird berichtet.
+- **Undefinierte Werte allgemein [FESTLEGUNG]:** Ist ein Indikator in einem Fenster undefiniert (SampEn ohne Treffer, KSG bei identischen Punkten, Varianz = 0), erhält der Score den niedrigsten Rang (−∞): keine Warnung, in der AUC als niedrigster Wert. Für B5 gilt das, sobald eines der drei Merkmale undefiniert ist. Konservativ, weil ein Verfahren dadurch nie einen Treffer gewinnt.
 - **AIS, KSG (B4b):** Vergangenheitslänge k = 1, Verzögerung τ = 1 Beobachtungsschritt, Schätzer nach Kraskov, Stögbauer, Grassberger (2004), 4 Nachbarn, Maximumsnorm [QUELLE].
 - **Normalform-Fit (erweiterte Baseline):** Kleinste Quadrate für m̂ aus `x_{n+1} − x_n ≈ (m − x_n²)·ΔT_obs`; Score = −m̂.
 - **Null-Baseline B0 (aus v0.3.3, P2-A5):** Zufallswarnung. An jedem Auswertungspunkt wird mit Wahrscheinlichkeit p gewarnt, p je Gruppe auf Dev so gewählt, dass das Fehlalarm-Budget α erreicht wird. Fester Seed. Für die AUC hat B0 den Erwartungswert 0,5.
@@ -35,7 +36,7 @@ Alle Werte zum Zeitpunkt T_obs nutzen nur die letzten W Beobachtungen ≤ T_obs.
 - **Sensitivität:** alle Indikatoren mit Referenz (Differenz zum ersten vollständigen Fenster).
 - **Vorzeichen vorab fest (D8):** +1 für Varianz, AC(1), beide AIS, −m̂, Kurtosis; −1 für SampEn und Schiefe. Bei Schiefe und Kurtosis ist das eine Festlegung ohne gesicherte Literaturrichtung für dieses Modell; deshalb nur sekundär. Gegenrichtung in Dev ist ein Befund, keine Korrektur.
 - **Zeit-Baseline B1a:** Score = T_obs.
-- **Kombination B5:** logistische Regression auf [AC(1), SampEn, AIS-KSG], nur auf Dev-Fenstern trainiert, je Regime-Gruppe und H_warn.
+- **Kombination B5:** logistische Regression auf [AC(1), SampEn, AIS-KSG], nur auf Dev-Auswertungspunkten trainiert, je Regime-Gruppe und H_warn. **Training mit denselben Gewichten wie die ROC-AUC (Abschnitt 5, P2-A7)**, damit die Koeffizienten nicht fast nur an die langsamen Zellen angepasst werden. Merkmale vorher mit Mittelwert und SD aus Dev standardisiert; L2-Regularisierung mit festem C = 1,0 [FESTLEGUNG], keine Suche über C.
 
 ## 4. Warnungen und Episoden (P2-A1, P2-A2)
 - **Auswertungsraster:** Indikatoren an jedem s-ten Beobachtungspunkt (D7, s = 20). ΔT_eval [BERECHNET]: 2,82 / 2,00 / 1,42 Zeiteinheiten für M0 = 0,5 / 1 / 2.
@@ -52,7 +53,13 @@ Alle Werte zum Zeitpunkt T_obs nutzen nur die letzten W Beobachtungen ≤ T_obs.
 - **Positiv:** `T_eval ∈ [T_tip − H_warn, T_tip − ΔT_min]`.
 - **Negativ:** `T_eval < T_tip − H_warn` auf Ereignispfaden sowie alle Auswertungspunkte auf ereignisfreien Pfaden bis `T_end − (H_warn + ΔT_hold)`.
 - **Ausgeschlossen:** `T_eval > T_tip − ΔT_min`.
-- **Gewichtung der AUC [FESTLEGUNG, ergänzt von Claude]:** Pfade mit r = 1e-4 haben bis zu ~14.000 Auswertungspunkte, Pfade mit r = 1e-2 nur ~20–150 [BERECHNET]. Ungewichtet würde die gepoolte Gruppen-AUC fast nur die langsamen Zellen messen. Deshalb gewichtete ROC-AUC: Positive und Negative getrennt so gewichtet, dass jede Zelle gleiches Gewicht hat und innerhalb der Zelle jeder Pfad gleiches Gewicht. Ungewichtete AUC als Sensitivität.
+- **Gewichtung der AUC [FESTLEGUNG, ergänzt von Claude]:** Pfade mit r = 1e-4 haben bis zu ~14.000 Auswertungspunkte, Pfade mit r = 1e-2 nur ~20–150 [BERECHNET]. Ungewichtet würde die gepoolte Gruppen-AUC fast nur die langsamen Zellen messen. Deshalb gewichtete ROC-AUC (P2-A6 präzisiert):
+  - **Zelle** heißt hier Konfiguration (M0, r, σ). C_k = Zahl der Konfigurationen der Gruppe, die in Klasse k (positiv bzw. negativ) mindestens einen Pfad mit gültigem Auswertungspunkt haben.
+  - Jede solche Konfiguration erhält in Klasse k das Gewicht 1/C_k. Es wird gleichmäßig auf die Pfade verteilt, die in Klasse k **mindestens einen** gültigen Auswertungspunkt haben (P_c,k Pfade → je 1/(C_k·P_c,k)), und innerhalb eines Pfades gleichmäßig auf dessen Punkte dieser Klasse.
+  - Pfade ohne Punkte einer Klasse (früher Rausch-Kipp mit `T_tip − H_warn ≤ 0`: keine Negativen; nicht bewertbar: keine Positiven) tragen zu dieser Klasse nichts bei. Ihre Häufigkeit wird je Konfiguration berichtet. Nicht bewertbare Ereignisse zählen bei der Trefferquote weiter als verpasst (D6).
+  - Positive und Negative haben damit je Gesamtgewicht 1 (Verhältnis 1:1).
+  - **PR-AUC [FESTLEGUNG]:** gleiche Gewichte innerhalb jeder Klasse, aber Klassenverhältnis = natürliche Prävalenz der Gruppe (ungewichtetes Verhältnis aller positiven zu allen negativen Punkten). Begründung: Bei 1:1 wäre die PR-AUC nur eine Umformung der ROC-AUC und würde die seltenen Positiven nicht abbilden. Die Referenzlinie (Prävalenz) wird mitberichtet.
+  - Ungewichtete AUC als Sensitivität.
 - **Metriken je Gruppe (G-D, G-M, G-R, G-S getrennt) und je Zelle:** ROC-AUC und PR-AUC; bei Budget-Parität Trefferquote, Fehlalarme pro Zeiteinheit, Verteilung der Vorwarnzeit; Trefferquote je Δ-Klasse (E-V7).
 - **Unsicherheit:** gepaarter Bootstrap über Pfade (Ziehen innerhalb jeder Zelle), 2.000 Wiederholungen, 95-%-Intervalle.
 
@@ -88,6 +95,8 @@ Alle Werte zum Zeitpunkt T_obs nutzen nur die letzten W Beobachtungen ≤ T_obs.
 - P2-A3, „fast alle Pfade unbewertbar": Bei M0 = 0,5, r = 0,01, W = 400 ist das erste Fenster bei T = 56,4 gefüllt; driftgetriebene Pfade kippen bei ≈ 60,2, also bleibt `T_tip − 1 = 59,2` bewertbar, aber mit nur ≈ 1 Auswertungspunkt. Die Schlussfolgerung (W = 400 dort nutzlos) stimmt, die Begründung war überzogen. Für (1e-2, σ = 0,3) mit vielen frühen Rausch-Kipps trifft sie eher zu.
 - D2, Kippzeiten: schnelle Zellen ≈ 60–210 (nicht 60–123), mittlere ab ≈ 523 (nicht 550).
 - Ergänzt von Claude: AUC-Gewichtung (Abschnitt 5); Testfamilie über beide Warnhorizonte (Abschnitt 6).
+- Schlussprüfung Gemini (v1.0-Entwurf): Freigabe-Empfehlung. Eingearbeitet: P2-A6 (Gewichte nur auf Pfade mit Punkten der Klasse, PR-AUC-Klassenverhältnis), P2-A7 (B5-Training gewichtet).
+- Zusätzlich von Claude bei der Einarbeitung ergänzt (nicht von Gemini geprüft): Regel für undefinierte Indikatorwerte (Abschnitt 2), Standardisierung und festes C = 1,0 für B5 (Abschnitt 3), Definition „Zelle = Konfiguration" für die Gewichtung.
 
 ## 10. Literaturstand zur Label-Sensitivität (erste Suche, unvollständig)
 - Keine Arbeit gefunden, die systematisch misst, wie die Frühwarn-Güte von der Definition des Kipp-Zeitpunkts abhängt. **Kein Nachweis**, dass es keine gibt.
