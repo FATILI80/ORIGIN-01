@@ -2,9 +2,9 @@
   "spec_version": "P2 v1.1",
   "spec_file": "docs/P2_Spezifikation_v1.1.md",
   "spec_sha256": "6c39a6e6df9e48df7849f030805a236386312d4b1904813d4b247daa7616ccbe",
-  "status": "PROPOSAL_NOT_FROZEN",
-  "frozen_by": "",
-  "frozen_at": "",
+  "status": "FROZEN",
+  "frozen_by": "Fatih",
+  "frozen_at": "2026-12-04",
   "note": "v1.1: nur Schwellenregel D4 (Fehlalarmquote q auf negativen Punkten), Zellmetriken und Berichtshinweise geaendert (Spezifikation Abschnitt 12). Freeze durch Fatih: status='FROZEN', frozen_by, frozen_at setzen. Der Code prueft spec_sha256 gegen die Spezifikationsdatei (LF-Zeilenenden).",
   "p1_reference": {
     "config": "config_p1.json",
