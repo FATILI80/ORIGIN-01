@@ -1,0 +1,19 @@
+{
+  "stage": "features",
+  "split": "dev",
+  "variant": "main",
+  "run_key": "05958e2998adff7dd1a79bc430fe2b34c5dc7aab273f21b22e0da5d4732474d4",
+  "code_sha256": {
+    "p1_kernel.py": "642905d00ec60597d4c67a0ee3dc81c1354482b6bc4d60c0a6b6af5f7632d8fb",
+    "p1_sim.py": "8227c172f2ad75fc586375ee4e4761f0a16373a080422945a8b9a8446c041f7b",
+    "p1_run.py": "a3c8c3f97ecd820bd9dd3901d1eab50f5897e4a69cb45408cf523ffd12b0172f",
+    "p2_sim.py": "585280bc90adf9f4dc5b985acc67335633e43273fe60d174e102f03ebb371f45",
+    "p2_ind.py": "d42a9905cef0a6d0f735c2271208daa4ac647f1d5bb7f106e241b389d01da4da",
+    "p2_run.py": "fb2d222fcc91d3180b6c57d4789fe826d4d6edc013e7ac9425cd2f96aa3a06f8"
+  },
+  "config_p1_sha256": "84a0a31026d7e702300a1b1b858436a3c69816d88db9eb9bd6151cd222fbd6c0",
+  "config_p2_sha256": "829d51ea93caf62957ae4f6dd49f061e8a86aee2974f68f35cf9c0f580812557",
+  "config_p2_sha256_lf": "e2dbbde267a0b4ca779733f1afdf0bb99a1b3a2184bb39a01b19a7907e484906",
+  "p1_label_check": "main_labels.csv abgeglichen, keine Abweichung",
+  "finished": "2026-12-04 04:09:37"
+}
