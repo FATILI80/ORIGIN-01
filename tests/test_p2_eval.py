@@ -182,6 +182,22 @@ class TestEpisodesAndTheta(unittest.TestCase):
                 for c in cands[cands < th]:
                     self.assertGreater(brute_fa(s, ppt, lab, c, gap) / expo, alpha)
 
+    def test_theta_fpr_exact_against_bruteforce(self):
+        rng = np.random.default_rng(11)
+        for _ in range(100):
+            n = 60
+            s = np.round(rng.normal(size=n), 1)
+            s[rng.random(n) < 0.1] = -np.inf
+            lab = rng.integers(-1, 2, n).astype(np.int8)
+            w = rng.random(n)
+            q = float(rng.choice([0.0, 0.05, 0.2, 1.0]))
+            th, f = E.calibrate_theta_fpr(s, lab, w, q)
+            self.assertAlmostEqual(E.weighted_fpr(s, lab, w, th), f, places=12)
+            self.assertLessEqual(f, q + 1e-12)
+            c = np.unique(np.r_[s[lab == 0], -np.inf])
+            for x in c[c < th]:
+                self.assertGreater(E.weighted_fpr(s, lab, w, x), q + 1e-12)
+
     def test_not_evaluable(self):
         ne = E.not_evaluable(np.array([1, 1, 0]), np.array([5.0, 20.0, np.nan]), 1.0, np.array([10.0, 10.0, 10.0]))
         np.testing.assert_array_equal(ne, [True, False, False])
@@ -236,8 +252,17 @@ class TestPipelineSmoke(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
         cls.out = os.path.join(cls.tmp, "out")
+        for f in ("config_p1.json", "config_p2.json"):
+            shutil.copy(os.path.join(ROOT, f), cls.tmp)
+        c2p = os.path.join(cls.tmp, "config_p2.json")
+        c2 = json.load(open(c2p, encoding="utf-8"))
+        c2.update(status="FROZEN", frozen_by="Test", frozen_at="test")
+        json.dump(c2, open(c2p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+        os.makedirs(os.path.join(cls.tmp, "docs"))
+        shutil.copy(os.path.join(ROOT, c2["spec_file"]), os.path.join(cls.tmp, "docs"))
+        cls.cfgargs = ["--config_p1", os.path.join(cls.tmp, "config_p1.json"), "--config_p2", c2p]
         base = [sys.executable]
-        common = ["--out", cls.out, "--workers", "2"]
+        common = ["--out", cls.out, "--workers", "2"] + cls.cfgargs
         cls.logs = []
         for cmd in (["p2_run.py", "features", "--smoke"],
                     ["p2_eval_run.py", "calibrate", "--smoke"],
@@ -271,7 +296,7 @@ class TestPipelineSmoke(unittest.TestCase):
     def test_normal_form_score_is_negative_m_hat(self):
         """Score NF = -m_hat: steigt, wenn M zum Kippen hin faellt (Regressionstest)."""
         import p2_eval_run as ER
-        cfg2 = json.load(open(os.path.join(ROOT, "config_p2.json"), encoding="utf-8"))
+        cfg2 = json.load(open(os.path.join(self.tmp, "config_p2.json"), encoding="utf-8"))
         F = np.zeros((2, 8))
         F[:, 7] = [0.9, 0.1]                              # m_hat faellt
         D = dict(T=np.array([1.0, 2.0]), eval_i=np.array([500, 520]), ppt=np.array([0, 0]),
@@ -298,11 +323,26 @@ class TestPipelineSmoke(unittest.TestCase):
             if not t["auswertbar"]:
                 self.assertFalse(t["holm_signifikant"])
 
+    def test_v11_threshold_rule_and_per_config(self):
+        cal = json.load(open(os.path.join(self.out, "calibration_smoke_main.json"), encoding="utf-8"))
+        q = cal["fpr_q"]
+        for g, gv in cal["groups"].items():
+            for h, hv in gv.items():
+                for m, e in hv.items():
+                    if e["dev_fpr"] == e["dev_fpr"]:
+                        self.assertLessEqual(e["dev_fpr"], q + 1e-12)
+        rep = json.load(open(os.path.join(self.out, "report_smoke_main.json"), encoding="utf-8"))
+        pc = rep["groups"]["G-D"]["20.0"]["per_config"]
+        self.assertEqual(len(pc), 1)
+        self.assertEqual(pc[0]["cfg_idx"], 2)
+        self.assertIn("auc", pc[0]["methods"]["B2"])
+        self.assertTrue(os.path.exists(os.path.join(self.out, "report_smoke_main_per_config.csv")))
+
     def test_test_split_lock(self):
         lock = os.path.join(self.out, "EVALUATED_test_main.lock")
         open(lock, "w").close()
         p = subprocess.run([sys.executable, os.path.join(ROOT, "p2_eval_run.py"), "evaluate",
-                            "--split", "test", "--out", self.out], capture_output=True, text=True)
+                            "--split", "test", "--out", self.out] + self.cfgargs, capture_output=True, text=True)
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("bereits ausgewertet", p.stdout + p.stderr)
 

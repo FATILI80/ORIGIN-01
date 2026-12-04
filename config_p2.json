@@ -1,11 +1,11 @@
 {
-  "spec_version": "P2 v1.0",
-  "spec_file": "docs/P2_Spezifikation_v1.0.md",
-  "spec_sha256": "7a8e58b76e6552328ac10a00928ed3d386e1975e7aec3369be7de7a6babb78a7",
-  "status": "FROZEN",
-  "frozen_by": "Fatih",
-  "frozen_at": "2026-12-03",
-  "note": "Werte aus P2_Spezifikation_v1.0.md. D1-D8 von Fatih an Claude delegiert und von Claude entschieden (2026-12-03). Freeze durch Fatih: status='FROZEN', frozen_by, frozen_at setzen. Danach keine Aenderung ohne neue Version. Der Code prueft spec_sha256 gegen die Spezifikationsdatei (LF-Zeilenenden).",
+  "spec_version": "P2 v1.1",
+  "spec_file": "docs/P2_Spezifikation_v1.1.md",
+  "spec_sha256": "6c39a6e6df9e48df7849f030805a236386312d4b1904813d4b247daa7616ccbe",
+  "status": "PROPOSAL_NOT_FROZEN",
+  "frozen_by": "",
+  "frozen_at": "",
+  "note": "v1.1: nur Schwellenregel D4 (Fehlalarmquote q auf negativen Punkten), Zellmetriken und Berichtshinweise geaendert (Spezifikation Abschnitt 12). Freeze durch Fatih: status='FROZEN', frozen_by, frozen_at setzen. Der Code prueft spec_sha256 gegen die Spezifikationsdatei (LF-Zeilenenden).",
   "p1_reference": {
     "config": "config_p1.json",
     "master_seed": 20261124,
@@ -83,7 +83,7 @@
     }
   },
   "baselines": {
-    "B0": "Zufallswarnung, p je Gruppe auf Dev fuer Budget alpha",
+    "B0": "Zufallsscore; Schwelle wie alle Verfahren nach D4_fpr_q (Warnwahrscheinlichkeit ~ q)",
     "B1a": "Zeit T_obs",
     "B1b": "Varianz",
     "B2": "AC(1)",
@@ -116,8 +116,8 @@
       200.0
     ],
     "D3_dT_min": 1.0,
-    "D4_alpha_per_1000": 1.0,
-    "D4_theta": "je Verfahren, Gruppe (inkl. G-S), H_warn: kleinstes theta mit FA-Rate <= alpha auf Dev",
+    "D4_fpr_q": 0.05,
+    "D4_theta": "v1.1: je Verfahren, Gruppe (inkl. G-S), H_warn: kleinstes theta mit gewichteter Fehlalarmquote auf negativen Punkten <= D4_fpr_q auf Dev (Gewichte wie ROC-AUC)",
     "D5_dAUC_min": 0.05,
     "D6_not_evaluable": "primaer verpasst; Sensitivitaet ohne",
     "D7_stride": 20,
@@ -127,7 +127,8 @@
     "grid": "Auswertungsraster",
     "gap_tolerance": 1,
     "gap_tolerance_sensitivity": 0,
-    "straddling_episode": "ein Fehlalarm und ein Treffer"
+    "straddling_episode": "ein Fehlalarm und ein Treffer",
+    "note": "v1.1: Episoden und Lueckentoleranz nur noch fuer berichtete Fehlalarm-Episoden, nicht fuer die Kalibrierung"
   },
   "exposure": {
     "event": "max(0, T_tip - H_warn)",
@@ -221,7 +222,8 @@
       "unit": "Pfad, innerhalb Konfiguration",
       "n": 2000,
       "ci": 0.95
-    }
+    },
+    "per_config": "v1.1: ROC-AUC (Pfade gleich gewichtet), PR-AUC, Trefferquote, Fehlalarmquote je Konfiguration, beschreibend"
   },
   "tests": {
     "H-ZP1a": {
@@ -251,5 +253,15 @@
     "n_per_window": 1,
     "max_iter": 100,
     "stop": "Rangfolge unveraendert"
+  },
+  "previous_version": {
+    "spec_version": "P2 v1.0",
+    "spec_file": "docs/P2_Spezifikation_v1.0.md",
+    "frozen_by": "Fatih",
+    "frozen_at": "2026-12-03",
+    "frozen_commit": "1fa0890",
+    "config_sha256_windows": "829d51ea93caf62957ae4f6dd49f061e8a86aee2974f68f35cf9c0f580812557",
+    "config_sha256_lf": "e2dbbde267a0b4ca779733f1afdf0bb99a1b3a2184bb39a01b19a7907e484906",
+    "grund_der_aenderung": "D4 (Episoden pro Zeit) bei langen Pfaden wirkungslos: theta = -inf in G-D, G-R, G-S auf Dev"
   }
 }

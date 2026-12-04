@@ -199,10 +199,13 @@ class TestFeatureStage(unittest.TestCase):
         self.tmp = tempfile.mkdtemp()
         for f in ("config_p1.json", "config_p2.json"):
             shutil.copy(os.path.join(ROOT, f), self.tmp)
+        cfg2 = json.load(open(os.path.join(ROOT, "config_p2.json"), encoding="utf-8"))
+        self.spec_rel = cfg2["spec_file"]
         os.makedirs(os.path.join(self.tmp, "docs"))
-        shutil.copy(os.path.join(ROOT, "docs", "P2_Spezifikation_v1.0.md"),
-                    os.path.join(self.tmp, "docs"))
+        shutil.copy(os.path.join(ROOT, self.spec_rel), os.path.join(self.tmp, "docs"))
         self.out = os.path.join(self.tmp, "out")
+        # Tests laufen unabhaengig vom Freeze-Status der Repo-Config auf einer eingefrorenen Kopie
+        self.edit_cfg2(status="FROZEN", frozen_by="Test", frozen_at="test")
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -244,14 +247,14 @@ class TestFeatureStage(unittest.TestCase):
         self.assertIn("nicht eingefroren", p.stdout + p.stderr)
 
     def test_spec_change_refused(self):
-        spec = os.path.join(self.tmp, "docs", "P2_Spezifikation_v1.0.md")
+        spec = os.path.join(self.tmp, self.spec_rel)
         open(spec, "a", encoding="utf-8").write("\nNachtraegliche Aenderung\n")
         p = self.run_stage()
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("Spezifikation weicht", p.stdout + p.stderr)
 
     def test_crlf_spec_accepted(self):
-        spec = os.path.join(self.tmp, "docs", "P2_Spezifikation_v1.0.md")
+        spec = os.path.join(self.tmp, self.spec_rel)
         b = open(spec, "rb").read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         open(spec, "wb").write(b)
         p = self.run_stage()

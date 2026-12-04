@@ -220,7 +220,7 @@ def stage_calibrate(args):
     cfg1, cfg2 = load(args)
     split = "smoke" if args.smoke else "dev"
     d = cfg2["decisions"]
-    alpha = d["D4_alpha_per_1000"] / 1000.0
+    q = d["D4_fpr_q"]
     C = cfg2["baselines"]["B5"]["C"]
     i_start = R.i_start_for(cfg2)
     W_all = d["D1_W_candidates"]
@@ -231,9 +231,9 @@ def stage_calibrate(args):
             sys.exit("Zuerst 'calibrate --variant main' ausfuehren (W wird uebernommen).")
         fixed_W = json.load(open(mp, encoding="utf-8"))["groups"]
     files = feature_files(args.out, split, args.variant)
-    result = dict(stage="calibrate", split=split, variant=args.variant, alpha_per_time=alpha,
+    result = dict(stage="calibrate", split=split, variant=args.variant, fpr_q=q,
                   rule_W="[IMPL] maximale gewichtete ROC-AUC auf Dev; bei Gleichstand kleineres W",
-                  rule_theta="kleinstes theta mit Fehlalarmrate <= alpha (exakt), je Lueckentoleranz",
+                  rule_theta="v1.1: kleinstes theta mit gewichteter Fehlalarmquote auf negativen Punkten <= q (exakt)",
                   groups={})
     for g in GROUPS:
         D = load_group(files, cfg2, g, W_all)
@@ -265,16 +265,17 @@ def stage_calibrate(args):
                 entry.update(W=W, dev_auc=auc)
                 if m == "B5":
                     entry["model"] = model            # None = nicht trainierbar (wird berichtet)
+                th, fpr = E.calibrate_theta_fpr(s, lab, w, q)
+                hit, _ = E.hits(s, D["T"], D["ppt"], lab, D["T_tip"], D["n_paths"], th)
+                ev = D["status"] == 1
+                entry.update(theta=th, dev_fpr=fpr,
+                             dev_hit_rate=float(hit[ev].mean()) if ev.any() else None)
                 for gap in (1, 0):
-                    th, rate, cnt = E.calibrate_theta(s, D["ppt"], lab, expo.sum(), alpha, gap)
-                    hit, _ = E.hits(s, D["T"], D["ppt"], lab, D["T_tip"], D["n_paths"], th)
-                    ev = D["status"] == 1
-                    entry[f"gap{gap}"] = dict(theta=th, dev_fa_rate=rate, dev_fa_episodes=cnt,
-                                             dev_hit_rate=float(hit[ev].mean()) if ev.any() else None,
-                                             budget_unterschritten_bei_kleinstem_theta=bool(
-                                                 th == E.NEG_INF and rate < alpha))
+                    cnt = E.fa_count(s, D["ppt"], lab, th, gap)
+                    entry[f"dev_fa_episodes_gap{gap}"] = cnt
+                    entry[f"dev_fa_rate_gap{gap}"] = cnt / expo.sum() if expo.sum() > 0 else None
                 res[m] = entry
-                print(f"{g} H={H} {m}: W={W} AUC={auc:.4f} theta={entry['gap1']['theta']:.4g}")
+                print(f"{g} H={H} {m}: W={W} AUC={auc:.4f} theta={th:.4g} FPR={fpr:.3f}")
             result["groups"][g][hkey] = res
     path = os.path.join(args.out, f"calibration_{split}_{args.variant}.json")
     json.dump(result, open(path, "w", encoding="utf-8"), indent=2, default=_json_default)
@@ -394,7 +395,7 @@ def stage_evaluate(args):
         sys.exit(f"Kalibrierung fehlt: {cp}")
     cal = json.load(open(cp, encoding="utf-8"))["groups"]
     d = cfg2["decisions"]
-    alpha = d["D4_alpha_per_1000"] / 1000.0
+    q = d["D4_fpr_q"]
     dAUC = d["D5_dAUC_min"]
     i_start = R.i_start_for(cfg2)
     B = cfg2["metrics"]["bootstrap"]["n"]
@@ -405,10 +406,10 @@ def stage_evaluate(args):
         print("WARNUNG: keine Surrogate gefunden - H-ZP1b Teil (b) kann nicht entschieden werden.")
     deltas = cfg2["delta_classes"]
     report = dict(stage="evaluate", split=split, variant=args.variant, calibration=cp,
-                  alpha_per_time=alpha, dAUC_min=dAUC, bootstrap_n=B, n_bins_bootstrap=N_BINS,
+                  fpr_q=q, dAUC_min=dAUC, bootstrap_n=B, n_bins_bootstrap=N_BINS,
                   groups={}, tests={})
     tests_a, tests_b_a, tests_b_b = [], [], []
-    rows = []
+    rows, cfg_rows = [], []
     for gi_g, g in enumerate(GROUPS):
         if g not in cal:
             continue
@@ -433,7 +434,7 @@ def stage_evaluate(args):
             g_res = dict(n_paths=int(D["n_paths"]), n_events=int(ev.sum()),
                          n_pos_points=int((lab == 1).sum()), n_neg_points=int((lab == 0).sum()),
                          exposure_total=float(expo.sum()), methods={})
-            reps, S = {}, {}
+            reps, S, HITS = {}, {}, {}
             for m in METHODS:
                 c = cg[m]
                 W = c["W"]
@@ -449,21 +450,21 @@ def stage_evaluate(args):
                     res["auc_binned_point"] = float(E.boot_auc(s, lab, D["ppt"], PW1, N_BINS)[0])
                 # Treffer / Fehlalarme bei Budget-Paritaet (theta aus Dev)
                 ne = E.not_evaluable(D["status"], D["T_tip"], d["D3_dT_min"], first_full_T(D, m, W, i_start))
+                th = c["theta"]
+                hit, lead = E.hits(s, D["T"], D["ppt"], lab, D["T_tip"], D["n_paths"], th)
+                op = dict(theta=th, hit_rate=config_mean_rate(hit, ev, D["cfg"]),
+                          fpr=E.weighted_fpr(s, lab, w, th),
+                          lead_time_median=float(np.nanmedian(lead[hit])) if hit.any() else None)
+                hb = config_mean_rate(hit, ev, D["cfg"], M)
+                op["hit_rate_ci95"] = [float(x) for x in np.nanquantile(hb, [0.025, 0.975])] if ev.any() else None
+                op["hit_rate_ohne_nicht_bewertbare"] = config_mean_rate(hit, ev & ~ne, D["cfg"])
+                op["hit_rate_by_delta_class"] = delta_class_rates(hit, ev, D["Delta"], deltas)
                 for gap in (1, 0):
-                    th = c[f"gap{gap}"]["theta"]
-                    hit, lead = E.hits(s, D["T"], D["ppt"], lab, D["T_tip"], D["n_paths"], th)
                     fa = E.fa_count(s, D["ppt"], lab, th, gap)
-                    hr = config_mean_rate(hit, ev, D["cfg"])
-                    gres = dict(theta=th, hit_rate=hr, fa_episodes=fa,
-                                fa_rate=fa / expo.sum() if expo.sum() > 0 else None,
-                                lead_time_median=float(np.nanmedian(lead[hit])) if hit.any() else None)
-                    if gap == 1:
-                        hb = config_mean_rate(hit, ev, D["cfg"], M)
-                        gres["hit_rate_ci95"] = [float(x) for x in np.nanquantile(hb, [0.025, 0.975])] \
-                            if ev.any() else None
-                        gres["hit_rate_ohne_nicht_bewertbare"] = config_mean_rate(hit, ev & ~ne, D["cfg"])
-                        gres["hit_rate_by_delta_class"] = delta_class_rates(hit, ev, D["Delta"], deltas)
-                    res[f"gap{gap}"] = gres
+                    op[f"fa_episodes_gap{gap}"] = fa
+                    op[f"fa_rate_gap{gap}"] = fa / expo.sum() if expo.sum() > 0 else None
+                res["at_q"] = op
+                HITS[m] = hit
                 res["n_nicht_bewertbar"] = int(ne.sum())
                 # Sensitivitaet ohne nicht bewertbare Ereignisse (AUC)
                 keep = ~ne[D["ppt"]]
@@ -475,8 +476,9 @@ def stage_evaluate(args):
                     res["auc_mit_referenz"] = E.auc_weighted(sr, lab, w)
                 g_res["methods"][m] = res
                 rows.append(dict(group=g, H_warn=H, method=m, W=W, auc=auc, pr_auc=ap,
-                                 hit_rate=res["gap1"]["hit_rate"], fa_rate=res["gap1"]["fa_rate"],
-                                 lead_time_median=res["gap1"]["lead_time_median"]))
+                                 hit_rate=op["hit_rate"], fpr=op["fpr"], fa_rate_gap1=op["fa_rate_gap1"],
+                                 lead_time_median=op["lead_time_median"]))
+            g_res["per_config"] = per_config_metrics(D, lab, S, HITS, cg, cfg_rows, g, H)
             if g in TEST_GROUPS:
                 # H-ZP1a: B5 gegen beste von B1a, B1b, B2 (Maximum je Replikat)
                 base = ["B1a", "B1b", "B2"]
@@ -538,11 +540,41 @@ def stage_evaluate(args):
         wr = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         wr.writeheader()
         wr.writerows(rows)
+    with open(base + "_per_config.csv", "w", newline="", encoding="utf-8") as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(cfg_rows[0].keys()))
+        wr.writeheader()
+        wr.writerows(cfg_rows)
     if split == "test":
         open(lock, "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
     print(f"Bericht: {base}.json")
     print(f"H-ZP1a gestuetzt: {report['tests']['H-ZP1a_gestuetzt']}   "
           f"H-ZP1b gestuetzt: {report['tests']['H-ZP1b_gestuetzt']}")
+
+
+def per_config_metrics(D, lab, S, HITS, cg, cfg_rows, g, H):
+    """v1.1: beschreibende Metriken je Konfiguration (Pfade gleich gewichtet innerhalb der Konfiguration)."""
+    out = []
+    for c in range(int(D["cfg"].max()) + 1):
+        pm = D["cfg"] == c
+        pts = pm[D["ppt"]]
+        lab_c = np.where(pts, lab, -1).astype(np.int8)
+        w_c = E.class_weights(lab_c, D["ppt"], D["cfg"])
+        ev_c = pm & (D["status"] == 1)
+        p0 = np.flatnonzero(pm)[0]
+        entry = dict(cfg_idx=int(D["cfg_idx"][p0]), M0=float(D["M0"][p0]), r=float(D["r"][p0]),
+                     sigma=float(D["sigma"][p0]), n_paths=int(pm.sum()), n_events=int(ev_c.sum()),
+                     n_pos_points=int((lab_c == 1).sum()), n_neg_points=int((lab_c == 0).sum()), methods={})
+        for m, s in S.items():
+            auc = E.auc_weighted(s, lab_c, w_c)
+            ap, _ = E.ap_weighted(s, lab_c, w_c)
+            hr = float(HITS[m][ev_c].mean()) if ev_c.any() else None
+            fpr = E.weighted_fpr(s, lab_c, w_c, cg[m]["theta"])
+            entry["methods"][m] = dict(auc=auc, pr_auc=ap, hit_rate=hr, fpr=fpr)
+            cfg_rows.append(dict(group=g, H_warn=H, cfg_idx=entry["cfg_idx"], M0=entry["M0"], r=entry["r"],
+                                 sigma=entry["sigma"], n_events=entry["n_events"], method=m, auc=auc,
+                                 pr_auc=ap, hit_rate=hr, fpr=fpr))
+        out.append(entry)
+    return out
 
 
 def delta_class_rates(hit, ev, Delta, classes):

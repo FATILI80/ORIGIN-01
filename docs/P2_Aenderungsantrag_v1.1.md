@@ -1,6 +1,6 @@
 # ORIGIN-01 · Stufe P2 · Änderungsantrag zur Spezifikation v1.0 → v1.1
 
-**Status:** Antrag · Audit durch Gemini ausstehend · Entscheidung durch Fatih ausstehend · **v1.0 und `config_p2.json` bleiben bis zur Entscheidung unverändert eingefroren**
+**Status:** **Entschieden: Option A (Fatih, 2026-12-04).** Umgesetzt in `docs/P2_Spezifikation_v1.1.md` und `config_p2.json` v1.1 (nicht eingefroren) · Code-Audit durch Gemini ausstehend
 **Verfasst:** Claude (Programmierer), 2026-12-04
 **Anlass:** Ausgabe von `p2_eval_run.py calibrate --variant main` auf Dev (Fatih, 2026-12-04). Validation- und Testdaten sind zu diesem Zeitpunkt **nicht** erzeugt oder ausgewertet.
 

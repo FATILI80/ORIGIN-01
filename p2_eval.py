@@ -237,6 +237,35 @@ def calibrate_theta(scores, ppt, lab, expo_total, alpha_per_time, gap):
     return float(cands[i]), float(rate[i]), int(count[i])
 
 
+def weighted_fpr(scores, lab, w, theta):
+    """Gewichtete Fehlalarmquote: Anteil des Negativ-Gewichts mit score > theta."""
+    neg = lab == 0
+    tot = w[neg].sum()
+    return float(w[neg & (scores > theta)].sum() / tot) if tot > 0 else float("nan")
+
+
+def calibrate_theta_fpr(scores, lab, w, q):
+    """v1.1 (D4): kleinstes theta mit gewichteter Fehlalarmquote auf negativen Punkten <= q (exakt).
+    Die Quote ist monoton fallend in theta; Kandidaten sind -inf und alle negativen Scores."""
+    neg = lab == 0
+    s = scores[neg]
+    wn = w[neg]
+    tot = wn.sum()
+    if tot <= 0:
+        return E_NAN_THETA, float("nan")
+    u, inv = np.unique(s, return_inverse=True)
+    wu = np.bincount(inv, weights=wn, minlength=u.shape[0])
+    above = (wu[::-1].cumsum()[::-1] - wu) / tot      # Gewicht mit score > u_k
+    cands = np.concatenate([[NEG_INF], u])
+    fpr = np.concatenate([[wu.sum() / tot - (wu[0] / tot if u[0] == NEG_INF else 0.0)], above])
+    ok = np.flatnonzero(fpr <= q + 1e-12)
+    i = int(ok[0])
+    return float(cands[i]), float(fpr[i])
+
+
+E_NAN_THETA = float("inf")
+
+
 def fa_count(scores, ppt, lab, theta, gap):
     return int((episode_starts(scores, ppt, theta, gap) & (lab == 0)).sum())
 
