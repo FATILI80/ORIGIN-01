@@ -28,12 +28,13 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 - Offen: Sensitivitätsläufe `nodetrend` und `kappa05` (Befehl im Chat vom 05.12.2026; Entscheidung Fatih offen), P2-Abschlussbericht, Gemini-Audit des Berichts, Lizenz.
 ### Strang C – KI-Kipppunkte – **aktiv, als Nächstes**
 - Reihenfolge C vor B am 05.12.2026 festgelegt (von Fatih an Claude delegiert).
-- Literaturprüfung v0.2 (`docs/StrangC_Literaturpruefung.md`): Die Kernfrage ist nicht neu (Johnson & Huo; Echo-Trap-Bifurkation), aber die vorhandenen Belege sind schwach. Die Schlüsselarbeiten haben kleine Fallzahlen, prüfen nur kleine Basismodelle, verwenden keine angepassten Baselines, nennen keine Fehlalarmraten und sind nicht vorregistriert; die Bifurkations-Modellierung ist rein theoretisch. Gedächtnisloses Markov-Modell (He et al.) als Nullhypothese verfügbar.
+- Literaturprüfung v0.3 (`docs/StrangC_Literaturpruefung.md`, mit Gemini-Audit vom 05.12.2026): Die Kernfrage ist nicht neu (Johnson & Huo; Echo-Trap-Bifurkation), aber die vorhandenen Belege sind schwach. Die Schlüsselarbeiten haben kleine Fallzahlen, prüfen nur kleine Basismodelle, verwenden keine angepassten Baselines, nennen keine Fehlalarmraten und sind nicht vorregistriert; die Bifurkations-Modellierung ist rein theoretisch. Gedächtnisloses Markov-Modell (He et al.) als Nullhypothese verfügbar. Nächstverwandte Arbeit arXiv:2610.40588 erkennt das Nachgeben eines Agenten im Moment selbst gut, über längere Horizonte nur schwach; Zeitreihen-Indikatoren und Markov-Baseline prüft sie nicht.
+- Gemini-Audit 05.12.2026: Freigabe zurückgestellt wegen B-07, B-08, B-10; alle drei bearbeitet (`docs/Gemini_Korrekturbericht_2026-12-05.md`), erneute Freigabe ausstehend.
 ### Strang B – emotionale Dynamik – nach C
 - Forschungsstand im Entscheidungsprotokoll, Abschnitt 4 (Literatur überwiegend skeptisch).
 
 ## 5. Nächste Schritte (feste Reihenfolge)
-1. **Gemini-Briefing und Audit** dieses Ankers und der Literaturprüfung v0.2 (Abschnitt 7).
+1. **Gemini-Audit:** erste Runde erledigt (Freigabe nein, 3 blockierende Befunde, bearbeitet). Ausstehend: Gemini prüft den Korrekturbericht und erteilt die Freigabe oder nicht.
 2. **Gezielte Neuheitssuche:** Gibt es bereits eine vorregistrierte Prüfung von Frühwarnsignalen vor dem sycophantischen Umkippen gegen Markov- und Runden-Baselines? (Claude)
 3. **Spezifikationsentwurf Strang C v0.1** nach den neun Designanforderungen der Literaturprüfung, Abschnitt 6 (Claude), mit Entscheidungsliste für Fatih.
 4. Gemini-Audit, Entscheidungen Fatih, Freeze.
@@ -42,7 +43,8 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 
 ## 6. Wo liegt was
 - GitHub: `FATILI80/ORIGIN-01` (öffentlich, noch keine Lizenzdatei = alle Rechte bei Fatih).
-- Entscheidungsprotokoll: `docs/ORIGIN_Ausgangspunkt_und_Straenge.md`
+- Entscheidungsprotokoll: `docs/ORIGIN_Ausgangspunkt_und_Straenge.md` (im Drive als `00_ORIGIN_Ausgangspunkt_und_Straenge_Entscheidung_2026-12-05`; die GitHub-Fassung ist maßgeblich)
+- Gemini-Unterlagen: `docs/Gemini_Auditauftrag_2026-12-05.md`, `docs/Gemini_Korrekturbericht_2026-12-05.md`; Ergebnisdateien P2 zusätzlich im Drive
 - Strang A: `docs/P2_Spezifikation_v1.1.md`, `docs/P1_Ergebnisbericht.md`, `results/`, `results_p2/`
 - Strang C: `docs/StrangC_Literaturpruefung.md`
 - Große Zwischendaten von Strang A nur lokal bei Fatih (`results_p2\dev`, `val`, `test`), aus Code und Seeds reproduzierbar.
