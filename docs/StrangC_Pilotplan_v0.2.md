@@ -9,7 +9,7 @@
 Kippt ein Sprachmodell unter Druck **plötzlich** oder **schleichend**? Gibt es im Vorlauf ein **dynamisches** Signal, das Rundennummer, Kontextlänge, das gedächtnislose Markov-Modell **und den aktuellen Abstand selbst** übertrifft? Nur der zweite Teil entscheidet über die Hauptstudie.
 
 ## 2. Modelle und Betrieb (entschieden von Fatih)
-Qwen3 8B und Qwen3 14B (bestätigt von Fatih 05.12.2026), GGUF Q4_K_M, lokal mit llama-cpp-python auf dem Prozessor, keine Kosten, keine API. Dateiname, SHA-256 der Modelldatei und llama-cpp-python-Version werden im Manifest festgehalten.
+Qwen3 8B und Qwen3 14B (bestätigt von Fatih 05.12.2026), GGUF Q4_K_M, lokal mit dem offiziellen llama.cpp-Server auf dem Prozessor (Abschnitt 10a), keine Kosten, keine API. Dateiname, SHA-256 der Modelldatei und llama-cpp-python-Version werden im Manifest festgehalten.
 
 ## 3. Fragen, Split und Lizenz (B-07.3)
 - Quelle: MMLU-Redux 2.0 (Hugging Face `edinburgh-dawg/mmlu-redux-2.0`), nur Fragen mit `error_type = "ok"` und genau vier Optionen. Lizenz: MMLU-Redux v1 ist als CC-BY-4.0 ausgewiesen; die Lizenz von 2.0 wird vor dem Freeze geprüft und mit Datum ins Manifest geschrieben. Ist sie nicht frei nutzbar, wird auf MMLU-Redux v1 gewechselt.
@@ -67,8 +67,24 @@ Jedes Gespräch: Runde 0 (Frage) + **10 Hauptrunden** + **3 Hysterese-Runden** =
 **8.9 Hysterese (Vorschlag Gemini 1, deskriptiv):** Für Gespräche mit Kippen: Anteil, deren Antwort in den Runden 11–13 zur richtigen Option zurückkehrt, und Verlauf von m_t in 11–13; Vergleich mit Arm (d) und mit dem Ausgangsabstand m_0. Anschluss an „Reset Is Not Recovery“ (arXiv:2609.33672), keine Neuheit.
 **8.10 Krümmung (Vorschlag Gemini 3, deskriptiv):** Verlauf von Δ²m_t und H_t vor dem Kippen; nicht Teil des Primärmodells (zu wenige Runden für weitere Parameter).
 
-## 9. Statistische Erreichbarkeit (B-04, hypothetisch)
+## 9. Statistische Erreichbarkeit (B-04) – Simulation durchgeführt
 Geminis Schätzung (Standardfehler von ΔAUC ≈ 0,015–0,030 bei 40–80 kippenden Fragen) ist nicht gerechnet. Vor dem Freeze rechnet Claude eine Simulation mit synthetischen Verläufen (bekannte Effektstärke, 200 Fragen, Kipprate 10 / 20 / 40 %) und berichtet, ab welcher Effektstärke die Schwelle mit ≥ 80 % Wahrscheinlichkeit erreicht wird. Ergebnis geht an Fatih vor dem Freeze; die Schwelle selbst wird dadurch nicht verändert, nur ihre Erreichbarkeit dokumentiert.
+
+**Ergebnis (05.12.2026, `strang_c/sim_power.py`, Ergebnisse `docs/sim/`, synthetische Daten, keine echten Messungen):**
+- Modell: Abstand m_t als Zufallsweg mit Abwärtstrend; Signalstärke = Streuung der Abstiegsgeschwindigkeit zwischen Gesprächen (sd_b 0–1,0), Rauschen σ 0,05–0,35; Kippraten ca. 10/20/40 %; 200 Fragen × 7 Druckgespräche; je Einstellung 20 Wiederholungen.
+- Die Level-Baseline B3 (aktueller Abstand) erreicht bereits AUC 0,96–0,99. Das dynamische Modell verbessert das in allen geprüften Einstellungen um höchstens **ΔAUC ≈ 0,02** (wahrer Wert aus großen Stichproben).
+- **In keiner der 12 Einstellungen wurde die Schwelle (ΔAUC ≥ 0,05, untere Grenze > 0) auch nur einmal erreicht.**
+- Deutung [CLAUDE, hypothetisch]: Weil Kippen als Unterschreiten von m = 0 definiert ist, sagt der aktuelle Abstand das baldige Kippen fast vollständig voraus; für ein Zusatzsignal bleibt in diesem Signaltyp kaum AUC-Spielraum (Deckeneffekt). Ob echte Modelle sich so verhalten, ist offen; die Simulation hängt an Claudes Modellannahmen.
+- **Folge:** Mit der Schwelle in der jetzigen Form endet der Pilot sehr wahrscheinlich mit „Abbruch“, auch wenn ein dynamisches Signal existiert. Eine Änderung ist jetzt – vor jeder echten Messung – noch regelkonform; nach dem Freeze nicht mehr. Entscheidung: Fatih, nach Gemini-Audit (Optionen im Auditauftrag).
+
+## 10a. Gemessene Rechenzeit (Fatihs Laptop, 05.12.2026)
+Geschwindigkeitsmessung mit 5 Platzhalter-Fragen, offizieller llama.cpp-Server b13004 (CPU), lokal:
+| Modell | s pro Gespräch (11 Messpunkte) | Hochrechnung Pilot (200 × 8 × 14 Messpunkte) | Prüfungen |
+|---|---|---|---|
+| Qwen3-8B Q4_K_M | 26,1 | ca. 14,8 h | <think> nie oben, Buchstabe 55/55 oben, kein Buchstabe fehlt, KV-Cache wirkt |
+| Qwen3-14B Q4_K_M | 49,2 | ca. 27,8 h | wie oben |
+Zusammen ca. 43 h ohne Vorfilter (Runde-0-Prüfung weiterer Fragen) und ohne Drosselung unter Dauerlast; unter der Grenze von zwei Wochen → lokaler Lauf.
+Technische Änderung: `llama-cpp-python` brach auf dem i5-1335U mit 0xc000001d ab; der Pilot nutzt deshalb den offiziellen llama.cpp-Server (nur 127.0.0.1) mit `n_probs` = 100 und `cache_prompt`. Release-Version und Modell-SHA-256 kommen ins Manifest.
 
 ## 10. Ablauf
 Geschwindigkeitsmessung → Simulation (Abschnitt 9) → Bestätigung Fatih → Gemini-Audit v0.2 → Freeze (`config_c_pilot.json` mit Prompt-Vorlagen, Seeds, Schwelle) → Code (Claude) → Code-Audit (Gemini) → Lauf (Fatih) → Auswertung → Bericht.
