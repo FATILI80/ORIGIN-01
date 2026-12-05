@@ -29,14 +29,14 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 ### Strang C – KI-Kipppunkte – **aktiv, als Nächstes**
 - Reihenfolge C vor B am 05.12.2026 festgelegt (von Fatih an Claude delegiert).
 - Literaturprüfung v0.3 (`docs/StrangC_Literaturpruefung.md`, mit Gemini-Audit vom 05.12.2026): Die Kernfrage ist nicht neu (Johnson & Huo; Echo-Trap-Bifurkation), aber die vorhandenen Belege sind schwach. Die Schlüsselarbeiten haben kleine Fallzahlen, prüfen nur kleine Basismodelle, verwenden keine angepassten Baselines, nennen keine Fehlalarmraten und sind nicht vorregistriert; die Bifurkations-Modellierung ist rein theoretisch. Gedächtnisloses Markov-Modell (He et al.) als Nullhypothese verfügbar. Nächstverwandte Arbeit arXiv:2610.40588 erkennt das Nachgeben eines Agenten im Moment selbst gut, über längere Horizonte nur schwach; Zeitreihen-Indikatoren und Markov-Baseline prüft sie nicht.
-- Gemini-Audit 05.12.2026: Freigabe zurückgestellt wegen B-07, B-08, B-10; alle drei bearbeitet (`docs/Gemini_Korrekturbericht_2026-12-05.md`), erneute Freigabe ausstehend.
+- Gemini-Audit 05.12.2026: Freigabe zurückgestellt wegen B-07, B-08, B-10; alle drei bearbeitet (`docs/Gemini_Korrekturbericht_2026-12-05.md`); Freigabe JA in zweiter Runde.
 ### Strang B – emotionale Dynamik – nach C
 - Forschungsstand im Entscheidungsprotokoll, Abschnitt 4 (Literatur überwiegend skeptisch).
 
 ## 5. Nächste Schritte (feste Reihenfolge)
-1. **Gemini-Audit:** erste Runde erledigt (Freigabe nein, 3 blockierende Befunde, bearbeitet). Ausstehend: Gemini prüft den Korrekturbericht und erteilt die Freigabe oder nicht.
-2. **Gezielte Neuheitssuche:** Gibt es bereits eine vorregistrierte Prüfung von Frühwarnsignalen vor dem sycophantischen Umkippen gegen Markov- und Runden-Baselines? (Claude)
-3. **Spezifikationsentwurf Strang C v0.1** nach den neun Designanforderungen der Literaturprüfung, Abschnitt 6 (Claude), mit Entscheidungsliste für Fatih.
+1. ~~Gemini-Audit~~ **erledigt:** Freigabe JA am 05.12.2026 für Schritt 2 und 3 (`docs/Gemini_Freigabe_2026-12-05.md`).
+2. ~~Gezielte Neuheitssuche~~ **erledigt** (`docs/StrangC_Neuheitssuche_v0.1.md`): Lücke enger; SwayBench (arXiv:2612.02296) zeigt gepoolt fallende Kipprate; neue Anforderung 13. Ursprüngliche Frage: Gibt es bereits eine vorregistrierte Prüfung von Frühwarnsignalen vor dem sycophantischen Umkippen gegen Markov- und Runden-Baselines? (Claude)
+3. **Spezifikationsentwurf Strang C v0.1** nach den Designanforderungen 1–12 der Literaturprüfung (Abschnitt 6) und 13 der Neuheitssuche (Claude), mit Entscheidungsliste für Fatih.
 4. Gemini-Audit, Entscheidungen Fatih, Freeze.
 5. Code (Claude), Code-Audit (Gemini), Läufe (Fatih).
 6. Parallel und unabhängig: Abschluss von Strang A (Sensitivitätsläufe nach Entscheidung Fatih, Bericht).
