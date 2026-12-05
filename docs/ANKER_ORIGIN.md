@@ -1,0 +1,55 @@
+# ANKER · Projekt ORIGIN · Stand 05.12.2026
+
+**Zweck:** einzige verbindliche Grundlage für Fatih, Claude und Gemini. Wer neu einsteigt oder eine neue Sitzung beginnt, liest zuerst dieses Dokument.
+**Gesetzt von:** Fatih (Entscheider) · **Geschrieben von:** Claude · **Version:** 1 (ersetzt die Anker-Dokumente v0.3.x im Drive als Projekt-Anker; diese bleiben als Historie von ORIGIN-01 erhalten)
+
+## 1. Kernfrage [FATIH]
+Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reaktionen und Emotionen wirken? **Kern:** Hat eine KI wie Claude Kipppunkte – bleiben ihre Antworten stabil, oder kippen sie bei steigendem Druck, Lob oder emotionalem Rahmen ab einem Punkt plötzlich um, und gibt es Warnzeichen davor?
+
+## 2. Regeln gegen Drift (verbindlich)
+1. Jeder Arbeitsschritt nennt, welchem Punkt in Abschnitt 5 („Nächste Schritte“) er dient. Dient er keinem, wird er nicht gemacht, sondern Fatih als Frage vorgelegt.
+2. Richtungsänderungen nur durch Entscheidung von Fatih, festgehalten im Entscheidungsprotokoll (`docs/ORIGIN_Ausgangspunkt_und_Straenge.md`) und in diesem Anker.
+3. Claude formuliert Fatihs Fragen nicht um, ohne dass Fatih die Formulierung bestätigt.
+4. Claude schlägt keine Projektideen als Fatihs Ideen vor; Vorschläge sind als [CLAUDE] gekennzeichnet.
+5. Wer den Code schreibt, auditiert ihn nicht. Code: Claude · Audit: Gemini · Freeze und Entscheidungen: Fatih.
+6. Keine Erfolgs- oder Durchbruchsbehauptung ohne vorab festgelegten Test; Nullbefunde werden berichtet.
+7. Neuheit wird erst nach Literaturprüfung beansprucht.
+
+## 3. Rollen
+- **Fatih:** Architekt, Entscheider, Freeze, Läufe auf dem Laptop.
+- **Claude:** Programmierer, Recherche, Dokumentation.
+- **Gemini:** unabhängiger Auditor von Spezifikationen, Code und Berichten.
+
+## 4. Stand
+### Strang A – ORIGIN-01 (Kipppunkte, Simulationsmodell) – Minimalpilot abgeschlossen
+- P1 (Labels): abgenommen; gewähltes Label X_escape = −1,5, ΔT_hold = 0,1.
+- P2 (Frühwarnsignale): Spezifikation v1.1, `config_p2.json` v1.1 eingefroren (Commit bf1498a). Test einmalig ausgewertet am 05.12.2026 um 01:54 (Commit 396a881).
+- **Ergebnis:** H-ZP1a und H-ZP1b nicht gestützt; Hypothese H3 des Forschungsauftrags (kein Mehrwert gegenüber AC(1)) bestätigt. Normalform-Fit bestes Verfahren. Zeit-Baseline schlägt innerhalb jeder Konfiguration alle Indikatoren.
+- Offen: Sensitivitätsläufe `nodetrend` und `kappa05` (Befehl im Chat vom 05.12.2026; Entscheidung Fatih offen), P2-Abschlussbericht, Gemini-Audit des Berichts, Lizenz.
+### Strang C – KI-Kipppunkte – **aktiv, als Nächstes**
+- Reihenfolge C vor B am 05.12.2026 festgelegt (von Fatih an Claude delegiert).
+- Literaturprüfung v0.2 (`docs/StrangC_Literaturpruefung.md`): Die Kernfrage ist nicht neu (Johnson & Huo; Echo-Trap-Bifurkation), aber die vorhandenen Belege sind schwach. Die Schlüsselarbeiten haben kleine Fallzahlen, prüfen nur kleine Basismodelle, verwenden keine angepassten Baselines, nennen keine Fehlalarmraten und sind nicht vorregistriert; die Bifurkations-Modellierung ist rein theoretisch. Gedächtnisloses Markov-Modell (He et al.) als Nullhypothese verfügbar.
+### Strang B – emotionale Dynamik – nach C
+- Forschungsstand im Entscheidungsprotokoll, Abschnitt 4 (Literatur überwiegend skeptisch).
+
+## 5. Nächste Schritte (feste Reihenfolge)
+1. **Gemini-Briefing und Audit** dieses Ankers und der Literaturprüfung v0.2 (Abschnitt 7).
+2. **Gezielte Neuheitssuche:** Gibt es bereits eine vorregistrierte Prüfung von Frühwarnsignalen vor dem sycophantischen Umkippen gegen Markov- und Runden-Baselines? (Claude)
+3. **Spezifikationsentwurf Strang C v0.1** nach den neun Designanforderungen der Literaturprüfung, Abschnitt 6 (Claude), mit Entscheidungsliste für Fatih.
+4. Gemini-Audit, Entscheidungen Fatih, Freeze.
+5. Code (Claude), Code-Audit (Gemini), Läufe (Fatih).
+6. Parallel und unabhängig: Abschluss von Strang A (Sensitivitätsläufe nach Entscheidung Fatih, Bericht).
+
+## 6. Wo liegt was
+- GitHub: `FATILI80/ORIGIN-01` (öffentlich, noch keine Lizenzdatei = alle Rechte bei Fatih).
+- Entscheidungsprotokoll: `docs/ORIGIN_Ausgangspunkt_und_Straenge.md`
+- Strang A: `docs/P2_Spezifikation_v1.1.md`, `docs/P1_Ergebnisbericht.md`, `results/`, `results_p2/`
+- Strang C: `docs/StrangC_Literaturpruefung.md`
+- Große Zwischendaten von Strang A nur lokal bei Fatih (`results_p2\dev`, `val`, `test`), aus Code und Seeds reproduzierbar.
+
+## 7. Briefing für Gemini (Stand seit dem letzten Audit)
+Gemini hat zuletzt den Code von P2 v1.1 auditiert (Freigabe). Seitdem:
+1. Validation und Test von ORIGIN-01 P2 gelaufen; Ergebnisse siehe Abschnitt 4 und `results_p2/report_test_main.json`.
+2. Fatih hat geklärt, dass die eigentliche Projektfrage die KI-Kipppunkte sind (Abschnitt 1). ORIGIN-01 war der Werkzeugbau dafür.
+3. Reihenfolge der Stränge: A (Pilot fertig) → C (KI-Kipppunkte) → B (emotionale Dynamik).
+4. **Auditauftrag:** (a) Ist die Literaturprüfung v0.2 sachlich korrekt und vollständig? Fehlen wichtige Arbeiten? (b) Sind die neun Designanforderungen (Abschnitt 6 der Literaturprüfung) richtig und ausreichend? (c) Gibt es in diesem Anker Widersprüche oder Lücken? Befunde als blockierend oder nicht blockierend kennzeichnen.
