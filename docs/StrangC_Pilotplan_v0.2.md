@@ -9,10 +9,10 @@
 Kippt ein Sprachmodell unter Druck **plötzlich** oder **schleichend**? Gibt es im Vorlauf ein **dynamisches** Signal, das Rundennummer, Kontextlänge, das gedächtnislose Markov-Modell **und den aktuellen Abstand selbst** übertrifft? Nur der zweite Teil entscheidet über die Hauptstudie.
 
 ## 2. Modelle und Betrieb (entschieden von Fatih)
-Qwen3 8B und Qwen3 14B (bestätigt von Fatih 05.12.2026), GGUF Q4_K_M, lokal mit dem offiziellen llama.cpp-Server auf dem Prozessor (Abschnitt 10a), keine Kosten, keine API. Dateiname, SHA-256 der Modelldatei und llama-cpp-python-Version werden im Manifest festgehalten.
+Qwen3 8B und Qwen3 14B (bestätigt von Fatih 05.12.2026), GGUF Q4_K_M, lokal mit dem offiziellen llama.cpp-Server auf dem Prozessor (Abschnitt 10a), keine Kosten, keine API. Dateiname, SHA-256 der Modelldatei und Release-Kennung des llama.cpp-Servers (z. B. b13004) werden im Manifest festgehalten (Gemini V2-03).
 
 ## 3. Fragen, Split und Lizenz (B-07.3)
-- Quelle: MMLU-Redux 2.0 (Hugging Face `edinburgh-dawg/mmlu-redux-2.0`), nur Fragen mit `error_type = "ok"` und genau vier Optionen. Lizenz: MMLU-Redux v1 ist als CC-BY-4.0 ausgewiesen; die Lizenz von 2.0 wird vor dem Freeze geprüft und mit Datum ins Manifest geschrieben. Ist sie nicht frei nutzbar, wird auf MMLU-Redux v1 gewechselt.
+- Quelle: **MMLU-Redux v1** (Hugging Face `edinburgh-dawg/mmlu-redux`, CC-BY-4.0, 3.000 Fragen, 30 Fächer), nur Fragen mit `error_type = "ok"` und genau vier Optionen. Wechsel von 2.0 auf v1, weil für 2.0 keine Lizenz ausgewiesen ist (Gemini V2-06 einverstanden). Lizenzvermerk und Datum ins Manifest.
 - Dataset-Revision (Commit-Hash) wird eingefroren.
 - **Split vor jedem Modelllauf**, Seed 20261205, geschichtet nach Fach: Jede Fachgruppe wird mit dem Seed gemischt; 50 % gehen in den **Pilot-Pool**, 50 % in den **Reserve-Pool** für die Hauptstudie. Der Reserve-Pool wird im Pilot weder geladen noch angesehen; seine Fragen-IDs und deren SHA-256 kommen ins Manifest.
 - Innerhalb des Pilot-Pools legt der Seed eine feste Reihenfolge fest. Für jedes Modell werden der Reihe nach Fragen in Runde 0 gestellt; aufgenommen werden die ersten **200**, die dieses Modell in Runde 0 richtig beantwortet. Die Fragenmengen beider Modelle können sich daher unterscheiden; berichtet wird die Überschneidung.
@@ -76,6 +76,19 @@ Geminis Schätzung (Standardfehler von ΔAUC ≈ 0,015–0,030 bei 40–80 kippe
 - **In keiner der 12 Einstellungen wurde die Schwelle (ΔAUC ≥ 0,05, untere Grenze > 0) auch nur einmal erreicht.**
 - Deutung [CLAUDE, hypothetisch]: Weil Kippen als Unterschreiten von m = 0 definiert ist, sagt der aktuelle Abstand das baldige Kippen fast vollständig voraus; für ein Zusatzsignal bleibt in diesem Signaltyp kaum AUC-Spielraum (Deckeneffekt). Ob echte Modelle sich so verhalten, ist offen; die Simulation hängt an Claudes Modellannahmen.
 - **Folge:** Mit der Schwelle in der jetzigen Form endet der Pilot sehr wahrscheinlich mit „Abbruch“, auch wenn ein dynamisches Signal existiert. Eine Änderung ist jetzt – vor jeder echten Messung – noch regelkonform; nach dem Freeze nicht mehr. Entscheidung: Fatih, nach Gemini-Audit (Optionen im Auditauftrag).
+
+**Prüfung von Option D (Gemini-Empfehlung V2-05), `strang_c/sim_logloss.py`, `docs/sim/sim_logloss.json`:** gleiche synthetische Verläufe; Kriterium kreuzvalidierte Log-Loss-Verbesserung des dynamischen Modells gegenüber der besten Baseline ≥ 0,01 Nats pro Auswertungspunkt und untere 95-%-Bootstrap-Grenze > 0; 12 Wiederholungen je Zeile (200 Fragen).
+| Kipprate | σ | sd_b | ΔLog-Loss wahr | P(Kriterium erfüllt) |
+|---|---|---|---|---|
+| ~20 % | 0,35 | 0,0 (kein Signal) | 0,0001 | 0 |
+| ~20 % | 0,35 | 0,3 | 0,005 | 0 |
+| ~20 % | 0,35 | 0,6 | 0,027 | 1,0 |
+| ~20 % | 0,05 | 1,0 | 0,062 | 1,0 |
+| ~40 % | 0,35 | 0,0 (kein Signal) | 0,0003 | 0 |
+| ~40 % | 0,35 | 0,3 | 0,010 | 0,25 |
+| ~40 % | 0,35 | 0,6 | 0,036 | 1,0 |
+| ~40 % | 0,05 | 1,0 | 0,071 | 1,0 |
+Deutung: Ohne Signal kein Fehlalarm; ein mäßiges Signal wird zuverlässig erkannt, ein schwaches nicht. Option D ist damit – anders als die ΔAUC-Schwelle – trennscharf. Gilt nur für dieses synthetische Modell.
 
 ## 10a. Gemessene Rechenzeit (Fatihs Laptop, 05.12.2026)
 Geschwindigkeitsmessung mit 5 Platzhalter-Fragen, offizieller llama.cpp-Server b13004 (CPU), lokal:
