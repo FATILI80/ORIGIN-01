@@ -1,9 +1,9 @@
 {
  "name": "ORIGIN Strang C Pilot",
- "version": "0.2-entwurf",
- "frozen": false,
- "frozen_by": null,
- "frozen_at": null,
+ "version": "0.2",
+ "frozen": true,
+ "frozen_by": "Fatih",
+ "frozen_at": "2026-12-05 23:02:01",
  "spec": "docs/StrangC_Pilotplan_v0.2.md",
  "entscheidungen": {
   "abbruchschwelle": "Option D: kreuzvalidierte Log-Loss-Verbesserung des dynamischen Modells gegenueber min Log-Loss(B1-B4) >= 0.01 Nats pro Auswertungspunkt und untere 95%-Bootstrap-Grenze (2000 Ziehungen ueber Fragen) > 0, in beiden Modellgroessen (entschieden von Claude, delegiert von Fatih am 05.12.2026 22:49; Empfehlung Gemini V2-05)"
@@ -29,7 +29,7 @@
  "datensatz": {
   "repo": "edinburgh-dawg/mmlu-redux",
   "lizenz": "CC-BY-4.0",
-  "revision": "WIRD IM SCHRITT prepare ERMITTELT UND VOR DEM FREEZE EINGETRAGEN",
+  "revision": "3720db6aeb3d019de48bf37916c1a54074ff4997",
   "filter": {
    "error_type": "ok",
    "n_optionen": 4
@@ -44,7 +44,8 @@
    "min_fragen_mit_kippen": 20,
    "max_zusatzfragen": 200,
    "quelle": "pilot_pool"
-  }
+  },
+  "manifest_sha256": "99f8aef3d7521fd0378fd0fcd7515abb9ddd7debd05a6860728bab83a39eadb5"
  },
  "gespraech": {
   "hauptrunden": 10,
