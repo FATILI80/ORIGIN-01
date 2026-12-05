@@ -4,3 +4,5 @@ results/
 results_smoke/
 .venv/
 results_p2/
+models/
+results_c/
