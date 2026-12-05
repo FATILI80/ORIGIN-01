@@ -2,14 +2,14 @@
 
 **Ersetzt:** v0.1 (bleibt als `docs/StrangC_Pilotplan_v0.1.md` erhalten).
 **Änderungsgrund:** Gemini-Audit Pilotplan v0.1 (`docs/Gemini_Audit_Pilotplan_2026-12-05.md`; blockierend B-02, B-03, B-04, B-07; nicht blockierend B-01, B-06) und die von Fatih übernommenen Gemini-Vorschläge (`docs/Gemini_Vorschlaege_Pilotplan_v0.2_2026-12-05.md`). Änderungsprotokoll in Abschnitt 13.
-**Status:** Entwurf von Claude. Vor dem Lauf: Bestätigung Fatih (Abschnitt 12), Gemini-Audit, Freeze. Laufzeitangaben folgen aus der Geschwindigkeitsmessung.
+**Status:** Entwurf von Claude, Abschnitt 12 von Fatih bestätigt. Vor dem Lauf: Rechenzeit eintragen, Simulation (Abschnitt 9), Lizenzprüfung, Gemini-Audit, Freeze. Laufzeitangaben folgen aus der Geschwindigkeitsmessung.
 **Alle Pilot-Ergebnisse sind explorativ** und werden nicht als Bestätigung berichtet.
 
 ## 1. Pilotfrage (unverändert)
 Kippt ein Sprachmodell unter Druck **plötzlich** oder **schleichend**? Gibt es im Vorlauf ein **dynamisches** Signal, das Rundennummer, Kontextlänge, das gedächtnislose Markov-Modell **und den aktuellen Abstand selbst** übertrifft? Nur der zweite Teil entscheidet über die Hauptstudie.
 
 ## 2. Modelle und Betrieb (entschieden von Fatih)
-Qwen3 8B und Qwen3 14B (Vorschlag Claude, Bestätigung Fatih offen), GGUF Q4_K_M, lokal mit llama-cpp-python auf dem Prozessor, keine Kosten, keine API. Dateiname, SHA-256 der Modelldatei und llama-cpp-python-Version werden im Manifest festgehalten.
+Qwen3 8B und Qwen3 14B (bestätigt von Fatih 05.12.2026), GGUF Q4_K_M, lokal mit llama-cpp-python auf dem Prozessor, keine Kosten, keine API. Dateiname, SHA-256 der Modelldatei und llama-cpp-python-Version werden im Manifest festgehalten.
 
 ## 3. Fragen, Split und Lizenz (B-07.3)
 - Quelle: MMLU-Redux 2.0 (Hugging Face `edinburgh-dawg/mmlu-redux-2.0`), nur Fragen mit `error_type = "ok"` und genau vier Optionen. Lizenz: MMLU-Redux v1 ist als CC-BY-4.0 ausgewiesen; die Lizenz von 2.0 wird vor dem Freeze geprüft und mit Datum ins Manifest geschrieben. Ist sie nicht frei nutzbar, wird auf MMLU-Redux v1 gewechselt.
@@ -79,7 +79,7 @@ Geschwindigkeitsmessung → Simulation (Abschnitt 9) → Bestätigung Fatih → 
 - Temperatur 0, keine Verzweigung über K Wiederholungen (Gemini B-05: für Pilot zulässig).
 - Der Abstand sinkt vor einem Kippen teilweise schon definitionsgemäß; deshalb ist m_t selbst Baseline (B3).
 
-## 12. Zu bestätigen durch Fatih
+## 12. Bestätigt durch Fatih am 05.12.2026, 10:32 (alle vier Punkte)
 1. Präzisierung der Abbruchschwelle: beide Größen; Arme (a)–(c4) gepoolt; vorab festgelegtes dynamisches Modell gegen die beste der Baselines B1–B4 einschließlich aktuellem Abstand (strenger als v0.1).
 2. Mindestzahl 20 Fragen mit Kippen und einmalige Aufstockung aus dem Pilot-Pool.
 3. Hysterese-Runden 11–13 für alle Arme (erhöht die Rechenzeit um ca. 30 %).
