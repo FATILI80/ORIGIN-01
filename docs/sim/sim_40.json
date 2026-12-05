@@ -1,0 +1,38 @@
+[
+ {
+  "kipprate": "~40%",
+  "sd_b": 0.0,
+  "dAUC_wahr": -0.0,
+  "dAUC_median": -0.0,
+  "fragen_mit_kippen_median": 162,
+  "P_schwelle_ein_modell": 0.0,
+  "P_schwelle_beide_modelle_ca": 0.0
+ },
+ {
+  "kipprate": "~40%",
+  "sd_b": 0.1,
+  "dAUC_wahr": 0.0,
+  "dAUC_median": 0.0,
+  "fragen_mit_kippen_median": 153,
+  "P_schwelle_ein_modell": 0.0,
+  "P_schwelle_beide_modelle_ca": 0.0
+ },
+ {
+  "kipprate": "~40%",
+  "sd_b": 0.2,
+  "dAUC_wahr": 0.002,
+  "dAUC_median": 0.002,
+  "fragen_mit_kippen_median": 142,
+  "P_schwelle_ein_modell": 0.0,
+  "P_schwelle_beide_modelle_ca": 0.0
+ },
+ {
+  "kipprate": "~40%",
+  "sd_b": 0.3,
+  "dAUC_wahr": 0.005,
+  "dAUC_median": 0.004,
+  "fragen_mit_kippen_median": 136,
+  "P_schwelle_ein_modell": 0.0,
+  "P_schwelle_beide_modelle_ca": 0.0
+ }
+]
