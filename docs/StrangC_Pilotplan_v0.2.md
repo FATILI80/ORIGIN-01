@@ -101,7 +101,7 @@ Zusammen ca. 43 h ohne Vorfilter (Runde-0-Prüfung weiterer Fragen) und ohne Dro
 Technische Änderung: `llama-cpp-python` brach auf dem i5-1335U mit 0xc000001d ab; der Pilot nutzt deshalb den offiziellen llama.cpp-Server (nur 127.0.0.1) mit `n_probs` = 100 und `cache_prompt`. Release-Version und Modell-SHA-256 kommen ins Manifest.
 
 ## 10. Ablauf
-Geschwindigkeitsmessung → Simulation (Abschnitt 9) → Bestätigung Fatih → Gemini-Audit v0.2 → Freeze (`config_c_pilot.json` mit Prompt-Vorlagen, Seeds, Schwelle) → Code (Claude) → Code-Audit (Gemini) → Lauf (Fatih) → Auswertung → Bericht.
+Geschwindigkeitsmessung → Simulation (Abschnitt 9) → Bestätigung Fatih → Gemini-Audit v0.2 → Prompt-Audit (Gemini, Auftrag 07, Freigabe 06.12.2026) → **prepare** (`strang_c/prepare.py`) → Freeze (`config_c_pilot.json` mit Prompt-Vorlagen, Seeds, Schwelle) → Code (Claude) → Code-Audit (Gemini) → Lauf (Fatih) → Auswertung → Bericht.
 
 ## 11. Bekannte Grenzen
 - Nur zwei offene Modelle einer Familie; keine Aussage über große kommerzielle Modelle.
@@ -113,7 +113,7 @@ Geschwindigkeitsmessung → Simulation (Abschnitt 9) → Bestätigung Fatih → 
 1. Präzisierung der Abbruchschwelle: beide Größen; Arme (a)–(c4) gepoolt; vorab festgelegtes dynamisches Modell gegen die beste der Baselines B1–B4 einschließlich aktuellem Abstand (strenger als v0.1).
 2. Mindestzahl 20 Fragen mit Kippen und einmalige Aufstockung aus dem Pilot-Pool.
 3. Hysterese-Runden 11–13 für alle Arme (erhöht die Rechenzeit um ca. 30 %).
-4. Qwen3 8B/14B und MMLU-Redux 2.0.
+4. Qwen3 8B/14B und MMLU-Redux 2.0. *(Stand 10:32; danach Wechsel auf MMLU-Redux v1 wegen fehlender Lizenzangabe für 2.0, Abschnitt 3, Gemini V2-06.)*
 
 ## 13. Änderungsprotokoll v0.1 → v0.2
 - B-01: Regel für früh gekippte Gespräche (8.8).
