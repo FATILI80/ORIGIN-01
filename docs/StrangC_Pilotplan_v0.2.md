@@ -1,8 +1,8 @@
-# ORIGIN · Strang C · Machbarkeits-Pilot – Plan v0.2 (Entwurf, 05.12.2026)
+# ORIGIN · Strang C · Machbarkeits-Pilot – Plan v0.2 (eingefroren 05.12.2026, 23:02)
 
 **Ersetzt:** v0.1 (bleibt als `docs/StrangC_Pilotplan_v0.1.md` erhalten).
 **Änderungsgrund:** Gemini-Audit Pilotplan v0.1 (`docs/Gemini_Audit_Pilotplan_2026-12-05.md`; blockierend B-02, B-03, B-04, B-07; nicht blockierend B-01, B-06) und die von Fatih übernommenen Gemini-Vorschläge (`docs/Gemini_Vorschlaege_Pilotplan_v0.2_2026-12-05.md`). Änderungsprotokoll in Abschnitt 13.
-**Status:** Entwurf von Claude, Abschnitt 12 von Fatih bestätigt. Vor dem Lauf: Rechenzeit eintragen, Simulation (Abschnitt 9), Lizenzprüfung, Gemini-Audit, Freeze. Laufzeitangaben folgen aus der Geschwindigkeitsmessung.
+**Status:** Eingefroren. `config_c_pilot.json` von Fatih am 05.12.2026, 23:02:01 eingefroren (Commit e287cf7, SHA-256 LF f5339dd6b180a3c987cd961f741d47969b0d1884412563de3d499fc5bbee8a1f); Datensatz-Revision 3720db6aeb3d019de48bf37916c1a54074ff4997; Pilot-Pool 1.352, Reserve-Pool 1.370 Fragen (30 Fächer). Gemini-Freigaben: 05b, 07. Nächster Schritt: Code-Audit von `strang_c/pilot_run.py`, Testlauf, Pilotlauf. Laufzeitangaben folgen aus der Geschwindigkeitsmessung.
 **Alle Pilot-Ergebnisse sind explorativ** und werden nicht als Bestätigung berichtet.
 
 ## 1. Pilotfrage (unverändert)
