@@ -20,6 +20,7 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 - Nach Abschluss des Strang-A-Piloten folgt Strang B.
 - Claude richtet B methodisch-wissenschaftlich aus und sagt ehrlich, ob und wie ein Durchbruch erreichbar ist.
 - **Nachtrag 09:24:** Fatih überlässt Claude die Reihenfolge („wie es am sinnvollsten erscheint“). Festgelegt: **zuerst Strang C (KI-Kipppunkte), danach B.** Begründung [CLAUDE]: Das ist der Kern der Ausgangsfrage; die Daten sind ohne Patientendaten oder Ethikverfahren zugänglich; die ORIGIN-01-Werkzeuge sind direkt anwendbar; eine erste Suche fand keine Arbeit zu Frühwarnsignalen *vor* dem Umkippen (kein Nachweis, dass es keine gibt). Erster Schritt: systematische Literaturprüfung.
+- **Entscheidung 05.12.2026, 10:02 (Fatih):** Strang C startet mit einem explorativen Machbarkeits-Pilot mit vorab eingefrorener Abbruchschwelle; vorregistrierte Hauptstudie nur, wenn die Schwelle erreicht wird. Strang C bleibt ein Ordner im bestehenden Repo (kein zweites Repo).
 
 ## 4. Forschungsstand Strang B (erste Recherche, 05.12.2026) [QUELLE]
 - van de Leemput et al. (2014), *PNAS* 111, 87–92: Indikatoren des Critical Slowing Down in selbst erfassten Stimmungsdaten sagten künftige Übergänge in der Depression voraus.

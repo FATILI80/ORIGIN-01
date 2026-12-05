@@ -34,9 +34,10 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 - Forschungsstand im Entscheidungsprotokoll, Abschnitt 4 (Literatur überwiegend skeptisch).
 
 ## 5. Nächste Schritte (feste Reihenfolge)
+Offen vor dem Pilot: Hardware-Prüfung (Grafikkarte), Entscheidungen Fatih im Pilotplan Abschnitt 8, Gemini-Audit, Freeze der Abbruchschwelle.
 1. ~~Gemini-Audit~~ **erledigt:** Freigabe JA am 05.12.2026 für Schritt 2 und 3 (`docs/Gemini_Freigabe_2026-12-05.md`).
 2. ~~Gezielte Neuheitssuche~~ **erledigt** (`docs/StrangC_Neuheitssuche_v0.1.md`): Lücke enger; SwayBench (arXiv:2612.02296) zeigt gepoolt fallende Kipprate; neue Anforderung 13. Ursprüngliche Frage: Gibt es bereits eine vorregistrierte Prüfung von Frühwarnsignalen vor dem sycophantischen Umkippen gegen Markov- und Runden-Baselines? (Claude)
-3. **Spezifikationsentwurf Strang C v0.1** nach den Designanforderungen 1–12 der Literaturprüfung (Abschnitt 6) und 13 der Neuheitssuche (Claude), mit Entscheidungsliste für Fatih.
+3. **Entscheidung Fatih 05.12.2026, 10:02:** zuerst explorativer Machbarkeits-Pilot mit Abbruchschwelle (`docs/StrangC_Pilotplan_v0.1.md`); Hauptstudie nur bei erreichter Schwelle. Danach **Spezifikationsentwurf Strang C v0.1** nach den Designanforderungen 1–12 der Literaturprüfung (Abschnitt 6) und 13 der Neuheitssuche (Claude), mit Entscheidungsliste für Fatih.
 4. Gemini-Audit, Entscheidungen Fatih, Freeze.
 5. Code (Claude), Code-Audit (Gemini), Läufe (Fatih).
 6. Parallel und unabhängig: Abschluss von Strang A (Sensitivitätsläufe nach Entscheidung Fatih, Bericht).
