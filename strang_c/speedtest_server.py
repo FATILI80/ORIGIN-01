@@ -34,9 +34,16 @@ def fetch_server():
     print("Lade offizielles llama.cpp-Windows-Paket (CPU) von GitHub ...", flush=True)
     with urllib.request.urlopen(RELEASE_API, timeout=60) as r:
         rel = json.load(r)
-    assets = [a for a in rel.get("assets", [])
-              if "bin-win-cpu-x64" in a["name"] and a["name"].endswith(".zip")]
+    names = [a["name"] for a in rel.get("assets", [])]
+    bad = ("cuda", "vulkan", "hip", "sycl", "arm64", "opencl", "kompute", "cudart", "radeon", "openvino")
+
+    def ok(n):
+        n = n.lower()
+        return n.endswith(".zip") and "win" in n and ("x64" in n or "amd64" in n) and not any(b in n for b in bad)
+    pref = [a for a in rel.get("assets", []) if ok(a["name"]) and "cpu" in a["name"].lower()]
+    assets = pref or [a for a in rel.get("assets", []) if ok(a["name"]) and ("avx2" in a["name"].lower() or "bin-win" in a["name"].lower())]
     if not assets:
+        print("Verfuegbare Pakete im Release:", *names, sep="\n  ")
         sys.exit("Kein Paket 'bin-win-cpu-x64.zip' im neuesten Release gefunden. Bitte von "
                  "https://github.com/ggml-org/llama.cpp/releases das Paket mit 'bin-win-cpu-x64' "
                  f"herunterladen und nach {TOOLS} entpacken.")
