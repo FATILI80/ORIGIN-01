@@ -6,17 +6,20 @@
 ## 1. Ausgangsfrage [FATIH]
 Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reaktionen und Emotionen wirken? Aus dieser Frage nach Emotion, Reaktion, Interaktion und Iteration ist das Projekt ORIGIN entstanden.
 
+**Kern (von Fatih am 05.12.2026 bestätigt):** Hat eine KI wie Claude Kipppunkte – bleiben ihre Antworten als mathematisches System stabil, oder kippen sie bei steigendem Druck, Lob oder emotionalem Rahmen ab einem Punkt plötzlich um? Deshalb der Einstieg in die Kipppunkt-Forschung: ORIGIN-01 war der Werkzeugbau dafür.
+
 ## 2. Stränge
 | Strang | Inhalt | Stand 05.12.2026 |
 |---|---|---|
 | **A** – Robustheit dynamischer Systeme (ORIGIN-01) | Frühwarnsignale vor Kipppunkten; Minimalpilot an der verrauschten Saddle-Node-Normalform; danach optional Transfer (Lorenz-63, NASA-Lagerdaten) | Minimalpilot abgeschlossen: Test einmalig ausgewertet am 05.12.2026, 01:54 (Commit 396a881). H-ZP1a und H-ZP1b nicht gestützt; Hypothese H3 des Forschungsauftrags (kein Mehrwert gegenüber AC(1)) bestätigt. Sensitivitätsläufe und Abschlussbericht folgen. |
-| **B** – Emotionale Dynamik | Dieselbe Frage auf menschliche Gefühlsverläufe angewendet; nur beobachtbares Verhalten, keine Aussagen über inneres Erleben | **Als Nächstes** (Entscheidung Fatih, 05.12.2026) |
-| **C** – Blickwinkel-Abhängigkeit von KI-Antworten | Ändert sich der Inhalt einer KI-Antwort, wenn nur Ton, Lob, Druck oder geäußerte Meinung variieren (Sycophancy) | Vorgemerkt (Fatih, 03.12.2026), nach B |
+| **B** – Emotionale Dynamik | Dieselbe Frage auf menschliche Gefühlsverläufe angewendet; nur beobachtbares Verhalten, keine Aussagen über inneres Erleben | Nach C (zunächst als Nächstes beschlossen, Reihenfolge am selben Tag geändert, siehe Abschnitt 3) |
+| **C** – Blickwinkel-Abhängigkeit und Kipppunkte von KI-Antworten | Ändert sich der Inhalt einer KI-Antwort, wenn nur Ton, Lob, Druck oder geäußerte Meinung variieren (Sycophancy)? Gibt es Frühwarnsignale vor dem Umkippen? | **Als Nächstes** (Reihenfolge von Fatih an Claude delegiert, 05.12.2026, 09:24) |
 
 ## 3. Entscheidung vom 05.12.2026 [FATIH]
 - Alle Stränge werden verknüpft und nacheinander durchgezogen, auch wenn es Monate dauert.
 - Nach Abschluss des Strang-A-Piloten folgt Strang B.
 - Claude richtet B methodisch-wissenschaftlich aus und sagt ehrlich, ob und wie ein Durchbruch erreichbar ist.
+- **Nachtrag 09:24:** Fatih überlässt Claude die Reihenfolge („wie es am sinnvollsten erscheint“). Festgelegt: **zuerst Strang C (KI-Kipppunkte), danach B.** Begründung [CLAUDE]: Das ist der Kern der Ausgangsfrage; die Daten sind ohne Patientendaten oder Ethikverfahren zugänglich; die ORIGIN-01-Werkzeuge sind direkt anwendbar; eine erste Suche fand keine Arbeit zu Frühwarnsignalen *vor* dem Umkippen (kein Nachweis, dass es keine gibt). Erster Schritt: systematische Literaturprüfung.
 
 ## 4. Forschungsstand Strang B (erste Recherche, 05.12.2026) [QUELLE]
 - van de Leemput et al. (2014), *PNAS* 111, 87–92: Indikatoren des Critical Slowing Down in selbst erfassten Stimmungsdaten sagten künftige Übergänge in der Depression voraus.
@@ -36,3 +39,11 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 1. Welche Teilfrage B zuerst untersucht (Optionen siehe Chat vom 05.12.2026; noch nicht entschieden).
 2. Welche Daten (offen verfügbar, Lizenz geprüft).
 3. Vorab festgelegte Spezifikation und Audit durch Gemini, wie in ORIGIN-01.
+
+## 7. Forschungsstand Strang C (erste Suche, 05.12.2026) [QUELLE]
+- Laban et al.: FlipFlop-Verfahren – schon „Bist du sicher?“ kann Antwortänderungen auslösen.
+- Hong et al. (2025/2026), arXiv:2505.23840: SYCON-Bench, Kennzahlen „Turn of Flip“ und „Number of Flip“ in mehrstufigen Gesprächen.
+- Pressure–Recovery–Relapse (NeurIPS 2026): Erholung nach Druck ist oft nur oberflächlich.
+- Li, Krishnan, Padman (2026), arXiv:2602.13093: Konsistenz von Reasoning-Modellen unter mehrstufigem Druck.
+- Sharma et al. (2023): Sycophancy in mit menschlichem Feedback trainierten Assistenten.
+- Offen nach erster Suche: Frühwarnsignale *vor* dem Umkippen. Muss systematisch geprüft werden.
