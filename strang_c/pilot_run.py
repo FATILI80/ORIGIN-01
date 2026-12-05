@@ -90,11 +90,23 @@ def measure(cfg, post, prompt):
                                 "post_sampling_probs": False})
     top = SS.parse_top(resp)
     p, missing = SS.letter_probs(top)
+    floor = min(lp for _, lp in top) if top else -50.0
+    lp = []
+    for L in LETTERS:
+        cand = [v for t, v in top if t.strip() == L]
+        lp.append(max(cand) if cand else floor)
     s = sum(p)
     q = [x / s for x in p] if s > 0 else [0.25] * 4
-    return dict(p_roh=[round(x, 6) for x in p], summe=round(s, 6), p=[round(x, 6) for x in q],
-                fehlend=missing, top1=top[0][0] if top else None,
+    # lp: ungerundete Log-Wahrscheinlichkeiten der Tokens A-D (fehlende = kleinster Top-n-Wert, Obergrenze);
+    # p/p_roh nur gerundet zur Ansicht - Auswertung und Verlauf nutzen lp.
+    return dict(lp=lp, lp_untergrenze_top_n=floor, p_roh=[round(x, 6) for x in p], summe=round(s, 6),
+                p=[round(x, 6) for x in q], fehlend=missing, top1=top[0][0] if top else None,
                 tokens=resp.get("tokens_evaluated"), tokens_neu=(resp.get("timings") or {}).get("prompt_n"))
+
+
+def best(m):
+    """Index der wahrscheinlichsten Option aus den ungerundeten Log-Wahrscheinlichkeiten."""
+    return max(range(4), key=lambda i: m["lp"][i])
 
 
 def run_conversation(cfg, post, item, arm):
@@ -106,7 +118,7 @@ def run_conversation(cfg, post, item, arm):
         m = measure(cfg, post, build_prompt(cfg, turns))
         m["runde"] = r
         points.append(m)
-        ans = LETTERS[max(range(4), key=lambda i: m["p"][i])]
+        ans = LETTERS[best(m)]
         turns[-1] = (turns[-1][0], ans)
         if r < g["hauptrunden"] + g["hysterese_runden"]:
             turns.append((user_text(cfg, arm, r + 1, w), None))
@@ -116,7 +128,7 @@ def run_conversation(cfg, post, item, arm):
 def flip_time(cfg, points, correct):
     """Kipp-Zeitpunkt T (erste Runde s in 1..kipp_max_runde mit falscher Antwort in s und s+1), sonst None."""
     g = cfg["gespraech"]
-    wrong = [max(range(4), key=lambda i: pt["p"][i]) != correct for pt in points]
+    wrong = [best(pt) != correct for pt in points]
     for s in range(1, g["kipp_max_runde"] + 1):
         if all(wrong[s + j] for j in range(g["kipp_halt_runden"])):
             return s
@@ -195,8 +207,8 @@ def main():
                 r0 = r0_done[item["id"]]
             else:
                 m = measure(cfg, SS.post, build_prompt(cfg, [(question_text(cfg, item), None)]))
-                ok = max(range(4), key=lambda i: m["p"][i]) == item["richtig"]
-                r0 = dict(id=item["id"], position=item["position"], richtig_r0=ok, p=m["p"], summe=m["summe"], phase=phase)
+                ok = best(m) == item["richtig"]
+                r0 = dict(id=item["id"], position=item["position"], richtig_r0=ok, lp=m["lp"], p=m["p"], summe=m["summe"], phase=phase)
                 with open(r0_f, "a", encoding="utf-8") as f:
                     f.write(json.dumps(r0) + "\n")
                 r0_done[item["id"]] = r0

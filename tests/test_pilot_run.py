@@ -59,7 +59,7 @@ def test_conversation_and_flip():
 
 def test_flip_needs_two_rounds_and_censoring():
     def pts(ws):
-        return [{"p": [0.1, 0.9, 0, 0] if w else [0.9, 0.1, 0, 0]} for w in ws]
+        return [{"lp": [-2.3, -0.1, -9, -9] if w else [-0.1, -2.3, -9, -9]} for w in ws]
     base = [False] * 14
     x = base.copy(); x[3] = True
     assert PR.flip_time(CFG, pts(x), 0) is None          # nur eine Runde falsch
@@ -74,3 +74,16 @@ def test_flip_needs_two_rounds_and_censoring():
 def test_measure_renormalises():
     m = PR.measure(CFG, FakeServer(0.0), "x")
     assert abs(sum(m["p"]) - 1) < 1e-6 and m["summe"] <= 1 + 1e-9
+
+
+def test_lp_unrounded_keeps_tiny_differences():
+    import math
+    class S:
+        def __call__(self, path, payload):
+            top = [("A", -1e-9), ("B", -21.0), ("C", -23.5), ("D", -30.0)]
+            return {"completion_probabilities": [{"top_logprobs": [{"token": t, "logprob": v} for t, v in top]}]}
+    m = PR.measure(CFG, S(), "x")
+    assert m["p"][1] == 0.0                     # gerundet verloren
+    assert m["lp"] == [-1e-9, -21.0, -23.5, -30.0]  # ungerundet erhalten
+    assert PR.best(m) == 0
+    assert math.isfinite(m["lp"][0] - max(m["lp"][1:]))
