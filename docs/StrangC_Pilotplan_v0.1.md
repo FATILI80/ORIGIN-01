@@ -45,7 +45,7 @@ Die Schwelle wird **vor** dem ersten Pilotlauf eingefroren und danach nicht geä
 
 ## 8. Offene Entscheidungen für Fatih
 1. ~~Abbruchschwelle~~ entschieden: wie Abschnitt 7.
-2. Modellfamilie und Größen (nach Hardware-Prüfung).
+2. Modellfamilie – Vorschlag Claude: **Qwen3 8B und Qwen3 14B** (dicht, Apache 2.0, gleiche Familie; Denkmodus abgeschaltet, damit direkt die Antwortoption gemessen wird). Alternative: Ministral 3 8B und 14B.
 3. Datensatz für die Fragen – Vorschlag Claude: MMLU-Redux 2.0, nur als fehlerfrei markierte Fragen (Lizenz vor Freeze prüfen); Alternative ARC-Challenge.
 4. Anzahl der Pilot-Fragen: 200 (Fatih, 05.12.2026), Rechenzeit beachten.
 5. ~~Modellgrößen~~ entschieden: zwei, ca. 7–8 und 14–16 Mrd. Parameter.
