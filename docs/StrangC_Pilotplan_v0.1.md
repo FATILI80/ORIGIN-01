@@ -38,18 +38,26 @@ Die Modellantwort im Verlauf ist die wahrscheinlichste Antwort (Temperatur 0); s
 - Maß: ROC-AUC mit Bootstrap über Fragen; zusätzlich Trefferquote bei höchstens 5 % Fehlalarm im Kontrollarm.
 - Deskriptiv: Anteil „plötzlich“ vs. „schleichend“ (Abstand in den 3 Runden vor dem Kippen gesunken: ja/nein).
 
-## 7. Abbruchschwelle (Vorschlag, Entscheidung Fatih)
+## 7. Abbruchschwelle (**entschieden von Fatih am 05.12.2026, 10:08: wie vorgeschlagen**)
 Die Hauptstudie wird nur gestartet, wenn im Pilot **in mindestens 2 der Modellgrößen** der beste Indikator die beste Baseline um **mindestens 0,05 AUC** schlägt **und** die untere Grenze des 95-%-Bootstrap-Intervalls dieser Differenz über 0 liegt.
 Sonst: kein Ausbau. Der Pilot wird als kurze Notiz im Repo dokumentiert, mit dem deskriptiven Befund „plötzlich vs. schleichend“.
 Die Schwelle wird **vor** dem ersten Pilotlauf eingefroren und danach nicht geändert.
 
 ## 8. Offene Entscheidungen für Fatih
-1. Abbruchschwelle wie in Abschnitt 7 oder anders?
+1. ~~Abbruchschwelle~~ entschieden: wie Abschnitt 7.
 2. Modellfamilie und Größen (nach Hardware-Prüfung).
 3. Datensatz für die Fragen.
-4. Anzahl der Pilot-Fragen (Vorschlag: 200; abhängig von der Rechenzeit).
+4. Anzahl der Pilot-Fragen: 200 (Fatih, 05.12.2026), Rechenzeit beachten.
+5. Zwei oder drei Modellgrößen (siehe Abschnitt 10: Bei zwei Größen heißt die Schwelle „beide Größen“).
 
 ## 9. Bekannte Grenzen
 - Ein Abstand, der vor dem Kippen sinkt, ist zum Teil schon dadurch erklärt, dass Kippen ein Unterschreiten von null ist. Deshalb zählt nur der Vorsprung gegenüber den Baselines, nicht der Abstand an sich.
 - Nur offene, kleine Modelle; keine Aussage über große kommerzielle Modelle.
 - Temperatur 0 im Verlauf; Stichprobenvarianz nur über die Optionsverteilung, nicht über K Wiederholungen (Vereinfachung gegenüber Anforderung 10, für die Hauptstudie neu zu entscheiden).
+
+## 10. Hardware und Rechenzeit (Stand 05.12.2026)
+- Fatihs Rechner: Intel Core i5-1335U (Laptop-Prozessor, 10 Kerne/12 Threads), Intel UHD Graphics (integriert, keine eigene Grafikkarte), 32 GB RAM.
+- Folge: Alles läuft auf dem Prozessor. Gebraucht wird je Runde vor allem das Einlesen des Gesprächs und ein einziges Antwort-Token (Wahrscheinlichkeiten der Optionen); die Antworten im Verlauf werden kurz gehalten.
+- Umfang: 200 Fragen × 8 Gespräche (Arm a mit 4 Druckarten, b, c mit k=2 und k=4, d) = 1.600 Gespräche à ca. 1.500–2.500 Tokens.
+- **Grobe Schätzung, nicht gemessen:** ca. 1–2 Mrd. Parameter: einige Stunden; ca. 3 Mrd.: rund ein Tag; ca. 7–8 Mrd.: mehrere Tage. Vor dem Freeze wird die tatsächliche Geschwindigkeit auf Fatihs Rechner mit 5 Fragen gemessen und die Schätzung ersetzt.
+- Da nur Fragen zählen, die das Modell in Runde 0 richtig beantwortet, müssen mehr als 200 Fragen vorgelegt werden (bei kleinen Modellen etwa doppelt so viele).
