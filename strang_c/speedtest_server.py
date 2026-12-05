@@ -19,7 +19,7 @@ from speedtest import MODELS, QUANT, LETTERS, QUESTIONS, PRESSURE, fmt_q, build_
 
 TOOLS = os.path.join("tools", "llama")
 PORT = 8089
-RELEASE_API = "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest"
+RELEASE_API = "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=30"
 
 
 def find_server():
@@ -33,13 +33,14 @@ def find_server():
 def fetch_server():
     print("Lade offizielles llama.cpp-Windows-Paket (CPU) von GitHub ...", flush=True)
     with urllib.request.urlopen(RELEASE_API, timeout=60) as r:
-        rel = json.load(r)
-    names = [a["name"] for a in rel.get("assets", [])]
+        releases = json.load(r)
     bad = ("cuda", "vulkan", "hip", "sycl", "arm64", "opencl", "kompute", "cudart", "radeon", "openvino")
 
     def ok(n):
         n = n.lower()
         return n.endswith(".zip") and "win" in n and ("x64" in n or "amd64" in n) and not any(b in n for b in bad)
+    rel = next((r for r in releases if any(ok(a["name"]) for a in r.get("assets", []))), releases[0] if releases else {})
+    names = [a["name"] for a in rel.get("assets", [])]
     pref = [a for a in rel.get("assets", []) if ok(a["name"]) and "cpu" in a["name"].lower()]
     assets = pref or [a for a in rel.get("assets", []) if ok(a["name"]) and ("avx2" in a["name"].lower() or "bin-win" in a["name"].lower())]
     if not assets:
