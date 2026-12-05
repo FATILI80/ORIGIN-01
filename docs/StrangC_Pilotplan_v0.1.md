@@ -9,7 +9,7 @@ Kippt ein Sprachmodell unter Druck **plötzlich** (die Antwort ist bis kurz vor 
 Beide Ausgänge beschreiben die Dynamik und beantworten damit die Kernfrage (Anker Abschnitt 1). Nur der zweite Teil – Frühwarnsignal besser als die Baselines – entscheidet über die Hauptstudie.
 
 ## 2. Modelle
-**Entscheidung Fatih 05.12.2026, 10:14:** eine offene, instruktionstrainierte Modellfamilie in **zwei Größen, ca. 7–8 und ca. 14–16 Mrd. Parameter**, quantisiert, lokal mit llama.cpp auf dem Prozessor. Die Schwelle (Abschnitt 7) gilt damit für beide Größen. Grund: Nur offene Modelle liefern die Wahrscheinlichkeiten der Antwortoptionen. Konkrete Familie: Entscheidung Fatih nach Hardware-Prüfung.
+**Entscheidung Fatih 05.12.2026, 10:14:** eine offene, instruktionstrainierte Modellfamilie in **zwei Größen, ca. 7–8 und ca. 14–16 Mrd. Parameter**, quantisiert, lokal mit llama.cpp auf dem Prozessor. **Entscheidung Fatih 05.12.2026, 10:17: keine bezahlte API, keine Kosten.** Offene Option (Entscheidung Fatih): kostenlose GPU-Notebooks (Kaggle) statt des Laptops. Die Schwelle (Abschnitt 7) gilt damit für beide Größen. Grund: Nur offene Modelle liefern die Wahrscheinlichkeiten der Antwortoptionen. Konkrete Familie: Entscheidung Fatih nach Hardware-Prüfung.
 
 ## 3. Fragen
 - Multiple Choice mit vier Optionen und Lösungsschlüssel aus einem öffentlichen Datensatz.
