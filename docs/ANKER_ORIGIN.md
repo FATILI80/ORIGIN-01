@@ -1,5 +1,12 @@
 # ANKER · Projekt ORIGIN · Stand 05.12.2026
 
+## 0. LIVE-STAND (zuletzt 06.12.2026, 21:50) — in neuem Chat zuerst lesen
+- **Strang-C-Pilot läuft auf Fatihs Laptop** (Befehl `python strang_c\pilot_run.py --model 8b && python strang_c\pilot_run.py --model 14b`). Stand 20:30: 8B bei 129/200 Fragen, technisch sauber (Ausreißer ~2,7 %, fehlende Buchstaben <1 %), 54 Fragen mit Kippen. 8B dann 14B, zusammen ca. 43 h. Läuft unabhängig von diesem Chat; Ergebnisse unter `results_c/pilot/<modell>/` (gespraeche.jsonl, runde0.jsonl, manifest.json), Fortsetzen nach Abbruch durch denselben Befehl.
+- **Automatische Prüfung** morgen 08:00 (scheduled task) berichtet Fatih den technischen Stand, unabhängig vom Chat-Limit.
+- **Noch KEINE inhaltliche Auswertung** ansehen: erst wenn der Pilot fertig ist, schreibt Claude das Auswertungsprogramm (Option D, Abschnitt 8.3 im Pilotplan v0.2), Gemini auditiert es, dann läuft es GENAU EINMAL. Keine Signal-/Abstandsauswertung aus Zwischendaten.
+- **Nächste Schritte, wenn der Pilot fertig ist:** (1) Auswertungsprogramm schreiben; (2) Gemini-Audit; (3) einmalige Auswertung + Ergebnisbericht; (4) Entscheidung Fatih: Schwelle erreicht → Hauptstudie mit Reserve-Pool; nicht erreicht → kurze Notiz, dann Strang B. P2-Abschlussbericht Strang A schreibt Claude nebenbei (kappa05 entfällt).
+- **Wiedereinstieg in neuem Chat:** „Lies den Anker und sag mir, wo wir stehen.“ Projektsprache Deutsch. Rollen: Fatih entscheidet/friert ein, Claude programmiert, Gemini auditiert.
+
 **Zweck:** einzige verbindliche Grundlage für Fatih, Claude und Gemini. Wer neu einsteigt oder eine neue Sitzung beginnt, liest zuerst dieses Dokument.
 **Gesetzt von:** Fatih (Entscheider) · **Geschrieben von:** Claude · **Version:** 1 (ersetzt die Anker-Dokumente v0.3.x im Drive als Projekt-Anker; diese bleiben als Historie von ORIGIN-01 erhalten)
 
