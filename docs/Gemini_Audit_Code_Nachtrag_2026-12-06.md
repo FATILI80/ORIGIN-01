@@ -1,0 +1,8 @@
+# Auditbericht · Nachtrag zum Code-Audit Strang-C-Pilotlauf (Auftrag 09) · 06.12.2026
+(Von Gemini erstellt, von Fatih am 06.12.2026, 10:01 im Chat übermittelt; wörtlich übernommen.)
+
+**Prüfgegenstand:** Aktualisierte Fassung von C_pilot_run.py (strang_c/pilot_run.py) und C_test_pilot_run.py (tests/test_pilot_run.py) im Abgleich mit C_config_c_pilot_EINGEFROREN.json (config_c_pilot.json, unverändert eingefroren) gemäß 09_Gemini_Auditauftrag_Code_Nachtrag_2026-12-06.
+
+- **N-01 · Prüffrage 1 (Vollständige Umstellung auf ungerundete Log-Wahrscheinlichkeiten lp — nicht blockierend · belegt):** measure: lp wird für A–D direkt aus den ungerundeten top_logprobs-Werten (max(cand)) bzw. floor (kleinster Logprob in den Top-100) gebildet und ohne Rundung gespeichert. Die gerundeten Felder p_roh, summe und p dienen nur noch der Ansicht und der Ausreißer-Prüfung (summe < 0.5). best(m) wählt auf Basis von lp. Alle Entscheidungsstellen (run_conversation, flip_time, Runde-0-Filter in main) nutzen best(m); runde0.jsonl speichert zusätzlich lp. Unit-Tests (test_flip_needs_two_rounds_and_censoring, test_lp_unrounded_keeps_tiny_differences) belegen lp-Auswertung und Erhalt kleinster Unterschiede. Config unverändert.
+- **N-02 · Prüffrage 2 (Dokumentation fehlender Buchstaben / Obergrenze — nicht blockierend · belegt):** Jeder Messpunkt speichert lp, lp_untergrenze_top_n (floor) und fehlend. Im späteren Auswertungsskript muss fehlend bei m_t (Unter-/Obergrenze) und H_t geprüft und die Zahl der betroffenen Messpunkte berichtet werden.
+- **N-03 · Gesamturteil:** Freigabe für den Pilotlauf mit dem korrigierten Code: **JA.**

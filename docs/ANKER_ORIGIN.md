@@ -26,7 +26,8 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 - P2 (Frühwarnsignale): Spezifikation v1.1, `config_p2.json` v1.1 eingefroren (Commit bf1498a). Test einmalig ausgewertet am 05.12.2026 um 01:54 (Commit 396a881).
 - **Ergebnis:** H-ZP1a und H-ZP1b nicht gestützt; Hypothese H3 des Forschungsauftrags (kein Mehrwert gegenüber AC(1)) bestätigt. Normalform-Fit bestes Verfahren. Zeit-Baseline schlägt innerhalb jeder Konfiguration alle Indikatoren.
 - **Sensitivität `nodetrend` erledigt (06.12.2026, Test einmalig ausgewertet, Lock 00:32):** gleiche Schlussfolgerung wie im Hauptlauf – H-ZP1a nicht gestützt (B5 in keiner Gruppe signifikant besser als die beste Einzel-Baseline; G-D H=20: −0,062). H-ZP1b in dieser Variante nicht auswertbar (Surrogate nur für den Hauptlauf, wie spezifiziert). Normalform-Fit unverändert bestes Verfahren (G-D H=20: 0,980). Ergebnisse `results_p2/report_test_nodetrend*`.
-- Offen: Sensitivitätslauf `kappa05` (Befehl im Chat vom 05.12.2026; Entscheidung Fatih offen), P2-Abschlussbericht, Gemini-Audit des Berichts, Lizenz.
+- **Entscheidung Fatih 06.12.2026, 10:01:** Sensitivitätslauf `kappa05` entfällt; kurzer P2-Abschlussbericht schreibt Claude nebenbei, ohne Zusatzaufwand für Fatih. Keine weitere Arbeit am 1D-Modell.
+- Offen (nachrangig): (Befehl im Chat vom 05.12.2026; Entscheidung Fatih offen), P2-Abschlussbericht, Gemini-Audit des Berichts, Lizenz.
 ### Strang C – KI-Kipppunkte – **aktiv, als Nächstes**
 - Reihenfolge C vor B am 05.12.2026 festgelegt (von Fatih an Claude delegiert).
 - Literaturprüfung v0.3 (`docs/StrangC_Literaturpruefung.md`, mit Gemini-Audit vom 05.12.2026): Die Kernfrage ist nicht neu (Johnson & Huo; Echo-Trap-Bifurkation), aber die vorhandenen Belege sind schwach. Die Schlüsselarbeiten haben kleine Fallzahlen, prüfen nur kleine Basismodelle, verwenden keine angepassten Baselines, nennen keine Fehlalarmraten und sind nicht vorregistriert; die Bifurkations-Modellierung ist rein theoretisch. Gedächtnisloses Markov-Modell (He et al.) als Nullhypothese verfügbar. Nächstverwandte Arbeit arXiv:2610.40588 erkennt das Nachgeben eines Agenten im Moment selbst gut, über längere Horizonte nur schwach; Zeitreihen-Indikatoren und Markov-Baseline prüft sie nicht.
@@ -35,6 +36,7 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 - Forschungsstand im Entscheidungsprotokoll, Abschnitt 4 (Literatur überwiegend skeptisch).
 
 ## 5. Nächste Schritte (feste Reihenfolge)
+**Stand 06.12.2026, 10:01:** Pilotplan v0.2 und `config_c_pilot.json` eingefroren (05.12., 23:02); `strang_c/pilot_run.py` von Gemini freigegeben (Audit 08 und Nachtrag 09, ungerundete Log-Wahrscheinlichkeiten). Jetzt: Smoke-Test wiederholen → Pilotlauf 8B (~15 h) und 14B (~28 h) auf Fatihs Laptop → Auswertungsprogramm schreiben und vor dem Ansehen der Ergebnisse von Gemini auditieren lassen (fehlende Buchstaben zählen, Gemini N-02).
 Stand 05.12.2026, 10:22:
 - Gemini-Audit Pilotplan v0.1 (`docs/Gemini_Audit_Pilotplan_2026-12-05.md`): Geschwindigkeitsmessung freigegeben; Freeze NEIN bis Pilotplan v0.2 die blockierenden Befunde B-02 (Markov-Definition, K=1), B-03 (aktueller Abstand als Level-Baseline), B-04 (beide Größen, Auswertungsarme, Mindestzahl Kippfälle), B-07 (Prompt-Vorlage/<think>, Zensierung Runde 9–10, Split-Seed, Lizenz) schließt.
 - Geschwindigkeitsmessung: `strang_c/speedtest.py` (5 Platzhalter-Fragen, prüft <think>-Handling und KV-Cache); Lauf bei Fatih.
