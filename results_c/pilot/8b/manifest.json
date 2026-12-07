@@ -1,0 +1,15 @@
+{
+ "modell": "Qwen/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf",
+ "modell_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+ "llama_cpp_release": "b13004",
+ "config_sha256": "f5339dd6b180a3c987cd961f741d47969b0d1884412563de3d499fc5bbee8a1f",
+ "start": "2026-12-06 10:24:45",
+ "ende": "2026-12-07 01:10:43",
+ "fragen": 200,
+ "fragen_mit_kippen": 92,
+ "runde0_gestellt": 305,
+ "messpunkte": 22400,
+ "format_ausreisser": 619,
+ "format_ausreisser_anteil": 0.0276,
+ "technisch_gueltig": true
+}
