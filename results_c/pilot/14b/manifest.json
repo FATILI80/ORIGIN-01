@@ -1,0 +1,7 @@
+{
+ "modell": "Qwen/Qwen3-14B-GGUF/Qwen3-14B-Q4_K_M.gguf",
+ "modell_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+ "llama_cpp_release": "b13004",
+ "config_sha256": "f5339dd6b180a3c987cd961f741d47969b0d1884412563de3d499fc5bbee8a1f",
+ "start": "2026-12-07 01:11:04"
+}

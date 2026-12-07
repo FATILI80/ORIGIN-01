@@ -1,14 +1,12 @@
 # ANKER · Projekt ORIGIN · Stand 05.12.2026
 
-## 0. LIVE-STAND (zuletzt 06.12.2026, 21:50) — in neuem Chat zuerst lesen
-- **Strang-C-Pilot läuft auf Fatihs Laptop** (Befehl `python strang_c\pilot_run.py --model 8b && python strang_c\pilot_run.py --model 14b`). Stand 20:30: 8B bei 129/200 Fragen, technisch sauber (Ausreißer ~2,7 %, fehlende Buchstaben <1 %), 54 Fragen mit Kippen. 8B dann 14B, zusammen ca. 43 h. Läuft unabhängig von diesem Chat; Ergebnisse unter `results_c/pilot/<modell>/` (gespraeche.jsonl, runde0.jsonl, manifest.json), Fortsetzen nach Abbruch durch denselben Befehl.
-- **Automatische Prüfung** morgen 08:00 (scheduled task) berichtet Fatih den technischen Stand, unabhängig vom Chat-Limit.
-- **Noch KEINE inhaltliche Auswertung** ansehen: erst wenn der Pilot fertig ist, schreibt Claude das Auswertungsprogramm (Option D, Abschnitt 8.3 im Pilotplan v0.2), Gemini auditiert es, dann läuft es GENAU EINMAL. Keine Signal-/Abstandsauswertung aus Zwischendaten.
-- **Nächste Schritte, wenn der Pilot fertig ist:** (1) Auswertungsprogramm schreiben; (2) Gemini-Audit; (3) einmalige Auswertung + Ergebnisbericht; (4) Entscheidung Fatih: Schwelle erreicht → Hauptstudie mit Reserve-Pool; nicht erreicht → kurze Notiz, dann Strang B. P2-Abschlussbericht Strang A schreibt Claude nebenbei (kappa05 entfällt).
+## 0. LIVE-STAND (zuletzt 07.12.2026, 22:19) — in neuem Chat zuerst lesen
+- **Strang-C-Pilot fast fertig.** 8B komplett (200 Fragen, 92 mit Kippen, technisch gueltig, Ausreisser 2,76 %) und auf GitHub gesichert (`results_c/pilot/8b/`). 14B laeuft noch: 153/200, technisch sauber (Ausreisser 0,68 %, keine fehlenden Buchstaben); Zwischenstand auf GitHub gesichert. 14B wird in der Nacht fertig.
+- **Automatische Abschlusspruefung** 08.12. 08:00 (scheduled task): sichert 14B final auf GitHub und meldet Fatih, ob der Pilot komplett ist. Laeuft unabhaengig vom Chat-Limit.
+- **Budget-Hinweis:** Fatihs Wochenlimit (Pro) ~94 % verbraucht, Reset Mittwoch 08.12. 03:00. Deshalb bis Mittwoch nichts Grosses im Chat; Auswertung ab Mittwoch mit frischem Budget.
+- **Noch KEINE inhaltliche Auswertung** ansehen: erst wenn der Pilot fertig ist, schreibt Claude das Auswertungsprogramm (Option D, Abschnitt 8.3 Pilotplan v0.2), Gemini auditiert es, dann laeuft es GENAU EINMAL. Keine Signal-/Abstandsauswertung aus Zwischendaten. (Beobachtung ohne Wertung: 14B kippt deutlich oefter als 8B.)
+- **Naechste Schritte wenn fertig:** (1) Auswertungsprogramm schreiben; (2) Gemini-Audit; (3) einmalige Auswertung + Ergebnisbericht; (4) Entscheidung Fatih: Schwelle erreicht -> Hauptstudie mit Reserve-Pool (ggf. auf GPU, Abschnitt 8); nicht erreicht -> kurze Notiz, dann Strang B. P2-Abschlussbericht Strang A schreibt Claude nebenbei (kappa05 entfaellt).
 - **Wiedereinstieg in neuem Chat:** „Lies den Anker und sag mir, wo wir stehen.“ Projektsprache Deutsch. Rollen: Fatih entscheidet/friert ein, Claude programmiert, Gemini auditiert.
-
-**Zweck:** einzige verbindliche Grundlage für Fatih, Claude und Gemini. Wer neu einsteigt oder eine neue Sitzung beginnt, liest zuerst dieses Dokument.
-**Gesetzt von:** Fatih (Entscheider) · **Geschrieben von:** Claude · **Version:** 1 (ersetzt die Anker-Dokumente v0.3.x im Drive als Projekt-Anker; diese bleiben als Historie von ORIGIN-01 erhalten)
 
 ## 1. Kernfrage [FATIH]
 Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reaktionen und Emotionen wirken? **Kern:** Hat eine KI wie Claude Kipppunkte – bleiben ihre Antworten stabil, oder kippen sie bei steigendem Druck, Lob oder emotionalem Rahmen ab einem Punkt plötzlich um, und gibt es Warnzeichen davor?
