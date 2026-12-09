@@ -14,6 +14,7 @@ Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reakt
 2. Richtungsänderungen nur durch Entscheidung von Fatih, festgehalten im Entscheidungsprotokoll (`docs/ORIGIN_Ausgangspunkt_und_Straenge.md`) und in diesem Anker.
 3. Claude formuliert Fatihs Fragen nicht um, ohne dass Fatih die Formulierung bestätigt.
 4. Claude schlägt keine Projektideen als Fatihs Ideen vor; Vorschläge sind als [CLAUDE] gekennzeichnet.
+5a. Jede Übergabe an Gemini: Übergabeprotokoll (Claude) + Ablage aller Unterlagen im Drive-Ordner ORIGIN und auf GitHub (Fatih, 09.12.2026).
 5. Wer den Code schreibt, auditiert ihn nicht. Code: Claude · Audit: Gemini · Freeze und Entscheidungen: Fatih.
 6. Keine Erfolgs- oder Durchbruchsbehauptung ohne vorab festgelegten Test; Nullbefunde werden berichtet.
 7. Neuheit wird erst nach Literaturprüfung beansprucht.
