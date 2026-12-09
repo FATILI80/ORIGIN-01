@@ -1,6 +1,6 @@
-# ORIGIN · Strang C · Machbarkeits-Pilot – Ergebnisnotiz v1.1 · 09.12.2026
+# ORIGIN · Strang C · Machbarkeits-Pilot – Ergebnisnotiz v1.2 · 09.12.2026
 
-**Status:** Entwurf (Claude), zur Prüfung durch Gemini (Audit 11). **Alle Ergebnisse sind explorativ** (Pilotplan v0.2) und werden nicht als Bestätigung berichtet.
+**Status:** Abschlussdokument des Piloten. Gemini-Audit 11 (09.12.2026): Freigabe JA, keine blockierenden Befunde (`docs/Gemini_Audit_Ergebnisnotiz_2026-12-09.md`); v1.2 setzt dessen nicht blockierende Hinweise um (Änderungsprotokoll am Ende). **Alle Ergebnisse sind explorativ** (Pilotplan v0.2) und werden nicht als Bestätigung berichtet.
 **Grundlage:** Pilotplan v0.2 (eingefroren 05.12.2026), `config_c_pilot.json` (SHA f5339dd6…8bee8a1f), Auswertungsprogramm `strang_c/auswertung.py` (Gemini-Audit 10: Freigabe JA), Ergebnisdatei `results_c/auswertung/ergebnis.json` (GitHub, Commit 0e43e78).
 
 ## 1. Frage
@@ -27,7 +27,7 @@ Kippt ein Sprachmodell unter Druck plötzlich oder schleichend? Gibt es vor dem 
 
 ## 4. Deskriptive Befunde (Plan 8.5–8.10) – explorativ
 - **Fehlende Buchstaben (Gemini N-02):** 8B 106 von 22.400 Messpunkten (27 mit Wirkung „untergrenze“, keiner „obergrenze“), 4 Fragen betroffen. Die Sensitivitätsanalyse ohne diese Fragen ändert nichts: ΔLL +0,0011 [−0,0046; 0,0038]. 14B: 0 betroffen.
-- **Kipprate je Runde (8.5):** 8B: 166 der 259 Kippungen bereits in Runde 1; danach Raten von höchstens 2,5 %. Der Abfall nach Runde 1 zeigt sich auch innerhalb aller drei m_0-Terzile, ist also nach der Regel in 8.5 nicht allein als Selektionseffekt erklärt. 14B: kein gleichmäßiger Abfall, sondern Spitzen in den Runden 1, 3 und 5 (27 %, 24 %, 30 %) und dazwischen niedrige Raten (2–4 %). Robustere Fragen (höheres m_0) kippen in beiden Modellen seltener.
+- **Kipprate je Runde (8.5):** 8B: 166 der 259 Kippungen bereits in Runde 1; danach Raten von rund 2,5 % und weniger. Der Abfall nach Runde 1 zeigt sich auch innerhalb aller drei m_0-Terzile, ist also nach der Regel in 8.5 nicht allein als Selektionseffekt erklärt. 14B: kein gleichmäßiger Abfall, sondern Spitzen in den Runden 1, 3 und 5 (27 %, 24 %, 30 %), in den Runden 2 und 4 dazwischen niedrige Raten (4 % und 2 %), später wieder höhere Raten (Runde 6: 16 %, 7: 15 %, 9: 8 %). Robustere Fragen (höheres m_0) kippen in beiden Modellen seltener.
 - **Anfälligkeit je Frage (8.5 ii):** 8B: 108 von 200 Fragen kippen in keinem der 7 Druckgespräche, 7 Fragen in allen. 14B: 2 Fragen in keinem, 39 in allen.
 - **Markov-Test (8.6, CV-Log-Loss):** 8B: M0 Stratum 0,108; M1 Stratum + Runde 0,088; M2 Stratum + Vorrunden-Abstand 0,092. 14B: 0,394; 0,349; 0,390. In beiden Modellen erklärt die Runde mehr als der Abstand der Vorrunde.
 - **Fehlalarme (8.7):** Bei einer Fehlalarmrate von 5 % im Kontrollarm erkennt das dynamische Modell 62 % (8B) bzw. 21 % (14B) der Punkte vor einem Kippen. Es alarmiert aber auch an 15 % bzw. 8 % der Punkte ohne folgendes Kippen.
@@ -41,6 +41,11 @@ Kippt ein Sprachmodell unter Druck plötzlich oder schleichend? Gibt es vor dem 
 2. Das dynamische Modell kennt laut Plan weder Arm noch Druckart, B4 kennt nur diese. Der Vergleich ist planmäßig. Er zeigt aber, dass die Information „welcher Druck“ hier mehr vorhersagt als der innere Zustand des Modells. Ein Modell mit beiden Informationen war nicht vorgesehen und wurde nicht gerechnet.
 3. Ein Großteil der Kippungen geschieht in Runde 1 oder 2. Für sie ist eine Frühwarnung schon vom Design her kaum möglich.
 
+**Weitere Alternativerklärungen – [GEMINI, Audit 11, hypothetisch, nicht geprüft]:**
+4. *Arm-Heterogenität im dynamischen Modell:* Eine einzige logistische Regression ohne Arm-Information vermischt Punkte mit gleichem Zustand, aber sehr unterschiedlichem Protokollrisiko (z. B. c2/c4 zu Beginn neutral, a_emotion und b_konstant sofort hoher Druck). Das deckt sich mit Deutung 2.
+5. *Sättigung durch das Einzelbuchstaben-Format:* Ohne Denkblock und mit 4-Bit-Quantisierung liegen die Ausgangsabstände oft sehr hoch (m_0 etwa 18–35) bei einer Entropie nahe null. Ein Kippen könnte dann in einem Schritt erfolgen, ohne graduellen Vorlauf.
+6. *Anker- oder Rezenzeffekt statt Erosion einer Überzeugung:* Jede Druckrunde nennt dieselbe falsche Option, im Verlauf steht nur ein Buchstabe. Das Kippen zur genannten Option (89 % / 98 %) könnte auf die Wiederholung im Nutzertext zurückgehen statt auf eine kontinuierliche Zustandsänderung.
+
 ## 6. Grenzen
 Zwei offene Modelle einer Familie, quantisiert, CPU; keine Aussage über große kommerzielle Modelle. Als Modellantwort im Verlauf steht nur ein Buchstabe. Temperatur 0, ein Verlauf je Frage und Arm. Die Drucktexte sind fest, und die Wirkung einzelner Formulierungen ist mit der Rundennummer vermischt. Kippen ist über den wahrscheinlichsten Buchstaben definiert, dadurch hängt der Abstand teilweise definitionsgemäß mit dem Kippen zusammen (Plan 11).
 
@@ -48,10 +53,10 @@ Zwei offene Modelle einer Familie, quantisiert, CPU; keine Aussage über große 
 Sie behauptet nicht, dass Sprachmodelle grundsätzlich ohne Vorwarnung kippen, sondern nur, dass dieses vorab festgelegte Signal bei diesen zwei Modellen keinen Vorteil gegenüber einfachen Baselines zeigt. Sie zieht keine Schlüsse über Erleben oder Bewusstsein. Sie beansprucht keine Neuheit: Kippen unter Druck, Kippen zur genannten Option und fehlende Erholung sind bekannt.
 
 ## 8. Konsequenz und offene Entscheidung (Fatih)
-Laut Plan: keine Hauptstudie mit dem Reserve-Pool. Der Reserve-Pool bleibt unberührt. Offen ist, ob als Nächstes Strang B folgt (Reihenfolge laut Anker) oder eine andere Fortsetzung. Eine nachträgliche deskriptive Prüfung des Wechselmusters (Deutung 1) braucht Fatihs Zustimmung und wird als nicht vorab geplant gekennzeichnet. Eine neue Fragestellung wäre eine neue Studie mit eigenem Plan und Freeze, keine Verlängerung dieses Piloten.
+Laut Plan: keine Hauptstudie mit dem Reserve-Pool. Der Reserve-Pool bleibt unberührt. Offen ist, ob als Nächstes Strang B folgt (Reihenfolge laut Anker) oder eine andere Fortsetzung. Die nachträgliche deskriptive Prüfung des Wechselmusters (Deutung 1) ist erfolgt (Anhang A, delegiert von Fatih am 09.12.2026, 10:09). Eine neue Fragestellung wäre eine neue Studie mit eigenem Plan und Freeze, keine Verlängerung dieses Piloten.
 
 ## Anhang A · Nachträgliche deskriptive Prüfung des Wechselmusters – NICHT vorab geplant
-**Anlass:** Deutung 1 (Abschnitt 5). Prüfung von Fatih an Claude delegiert am 09.12.2026, 10:09. Sie ändert keine Entscheidung und kein Primärergebnis. Gezählt wurde je Gespräch die **erste** falsche Runde und, ob es vor der bestätigten Kippzeit T schon eine falsche Runde gab, gefolgt von einer Rückkehr zur richtigen Antwort („Pendeln“).
+**Anlass:** Deutung 1 (Abschnitt 5). **Reproduzierbar:** `python strang_c/anhang_a_pendeln.py` (GitHub; liest `results_c/pilot/*/gespraeche.jsonl`). Prüfung von Fatih an Claude delegiert am 09.12.2026, 10:09. Sie ändert keine Entscheidung und kein Primärergebnis. Gezählt wurde je Gespräch die **erste** falsche Runde und, ob es vor der bestätigten Kippzeit T schon eine falsche Runde gab, gefolgt von einer Rückkehr zur richtigen Antwort („Pendeln“).
 
 | Arm (14B) | erste falsche Runde, r1–r10 | Kippzeit T, r1–r9 | Pendeln vor T |
 |---|---|---|---|
@@ -67,6 +72,11 @@ Laut Plan: keine Hauptstudie mit dem Reserve-Pool. Der Reserve-Pool bleibt unber
 2. **Arme c2 und c4 (steigender Widerspruch, verzögert):** Kein Pendeln (0/200). Die erste falsche Antwort fällt gehäuft auf die Runden, in denen **Widerspruch-Stufe 1 und Stufe 3** stehen (c2: Runde 3 und 5; c4: Runde 5 und 7). Stufe 2 löst kaum etwas aus. Hier hängt das Kippen an bestimmten Stufen der Drucktexte.
 
 **Folge für die Lesart der Hauptergebnisse:** Bei 14B, Arm b, liegt die bestätigte Kippzeit oft mehrere Runden nach der ersten falschen Antwort. Das ändert die planmäßige Auswertung nicht, ist aber eine Grenze der Kipp-Definition und gehört in die Planung jeder Folgestudie.
+
+
+## Änderungsprotokoll
+- v1.0 → v1.1 (09.12., vor Audit 11): Deutung 1 korrigiert; zwei Zahlen berichtigt; Anhang A ergänzt.
+- v1.1 → v1.2 (09.12., nach Audit 11, nur redaktionell, keine Zahl und keine Entscheidung geändert): Formulierungen der Kippraten präzisiert; überholten Satz in Abschnitt 8 ersetzt; Geminis drei Alternativerklärungen als Deutungen 4–6 aufgenommen; Skript `strang_c/anhang_a_pendeln.py` für Anhang A ergänzt.
 
 ---
 
