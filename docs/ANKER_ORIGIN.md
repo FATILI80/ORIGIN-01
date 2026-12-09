@@ -1,11 +1,9 @@
 # ANKER · Projekt ORIGIN · Stand 05.12.2026
 
-## 0. LIVE-STAND (zuletzt 07.12.2026, 22:19) — in neuem Chat zuerst lesen
-- **Strang-C-Pilot fast fertig.** 8B komplett (200 Fragen, 92 mit Kippen, technisch gueltig, Ausreisser 2,76 %) und auf GitHub gesichert (`results_c/pilot/8b/`). 14B laeuft noch: 153/200, technisch sauber (Ausreisser 0,68 %, keine fehlenden Buchstaben); Zwischenstand auf GitHub gesichert. 14B wird in der Nacht fertig.
-- **Automatische Abschlusspruefung** 08.12. 08:00 (scheduled task): sichert 14B final auf GitHub und meldet Fatih, ob der Pilot komplett ist. Laeuft unabhaengig vom Chat-Limit.
-- **Budget-Hinweis:** Fatihs Wochenlimit (Pro) ~94 % verbraucht, Reset Mittwoch 08.12. 03:00. Deshalb bis Mittwoch nichts Grosses im Chat; Auswertung ab Mittwoch mit frischem Budget.
-- **Noch KEINE inhaltliche Auswertung** ansehen: erst wenn der Pilot fertig ist, schreibt Claude das Auswertungsprogramm (Option D, Abschnitt 8.3 Pilotplan v0.2), Gemini auditiert es, dann laeuft es GENAU EINMAL. Keine Signal-/Abstandsauswertung aus Zwischendaten. (Beobachtung ohne Wertung: 14B kippt deutlich oefter als 8B.)
-- **Naechste Schritte wenn fertig:** (1) Auswertungsprogramm schreiben; (2) Gemini-Audit; (3) einmalige Auswertung + Ergebnisbericht; (4) Entscheidung Fatih: Schwelle erreicht -> Hauptstudie mit Reserve-Pool (ggf. auf GPU, Abschnitt 8); nicht erreicht -> kurze Notiz, dann Strang B. P2-Abschlussbericht Strang A schreibt Claude nebenbei (kappa05 entfaellt).
+## 0. LIVE-STAND (zuletzt 09.12.2026, 09:20) — in neuem Chat zuerst lesen
+- **Strang-C-Pilot KOMPLETT.** 8B: 200 Fragen, 92 mit Kippen, technisch gueltig (Ausreisser 2,76 %). 14B: 200 Fragen, 198 mit Kippen, technisch gueltig (Ausreisser 0,67 %), Ende 08.12. 04:54; nach dem versehentlich geschlossenen Fenster per Resume fortgesetzt, keine doppelten Fragen. Beide Rohdatensaetze auf GitHub (`results_c/pilot/8b/`, `results_c/pilot/14b/`, Commit e9f0439).
+- **Noch KEINE inhaltliche Auswertung angesehen.** Naechster Schritt: Claude schreibt das Auswertungsprogramm exakt nach Pilotplan v0.2 Abschnitt 8 (Option D, Abschnitt 8.3; fehlende Buchstaben zaehlen, Gemini N-02), Gemini auditiert es, dann laeuft es GENAU EINMAL.
+- Danach: Ergebnisbericht, Gemini-Audit, Entscheidung Fatih (Schwelle erreicht -> Hauptstudie mit Reserve-Pool, ggf. GPU; nicht erreicht -> kurze Notiz, dann Strang B). P2-Abschlussbericht Strang A nebenbei.
 - **Wiedereinstieg in neuem Chat:** „Lies den Anker und sag mir, wo wir stehen.“ Projektsprache Deutsch. Rollen: Fatih entscheidet/friert ein, Claude programmiert, Gemini auditiert.
 
 ## 1. Kernfrage [FATIH]
