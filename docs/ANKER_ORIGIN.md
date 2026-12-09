@@ -1,10 +1,10 @@
 # ANKER · Projekt ORIGIN · Stand 05.12.2026
 
-## 0. LIVE-STAND (zuletzt 09.12.2026, 09:20) — in neuem Chat zuerst lesen
-- **Strang-C-Pilot KOMPLETT.** 8B: 200 Fragen, 92 mit Kippen, technisch gueltig (Ausreisser 2,76 %). 14B: 200 Fragen, 198 mit Kippen, technisch gueltig (Ausreisser 0,67 %), Ende 08.12. 04:54; nach dem versehentlich geschlossenen Fenster per Resume fortgesetzt, keine doppelten Fragen. Beide Rohdatensaetze auf GitHub (`results_c/pilot/8b/`, `results_c/pilot/14b/`, Commit e9f0439).
-- **Auswertung einmalig gelaufen 09.12.2026, 09:54-09:58** (Fatihs Laptop; Programm = auditierte Fassung Commit 2bf79ab, Daten-SHA = GitHub). Ergebnis `results_c/auswertung/ergebnis.json`. **Abbruchschwelle in beiden Modellen NICHT erreicht -> laut Plan keine Hauptstudie.** 8B: Delta LL +0,0017 [-0,0044; 0,0041] gegen beste Baseline B1 (Runde). 14B: Delta LL -0,064 [-0,079; -0,049], beste Baseline B4 (Markov je Arm) schlaegt das dynamische Modell klar.
-- **Strang-C-Pilot ABGESCHLOSSEN.** Ergebnisnotiz v1.2 (`docs/StrangC_Pilot_Ergebnisnotiz.md`), Gemini-Audit 11 Freigabe JA. Reserve-Pool unberuehrt. P2-Abschlussbericht Strang A geschrieben (`docs/P2_Abschlussbericht.md`, 09.12.). Naechstes: Entscheidung Fatih zu Strang B (beginnt mit Literaturpruefung) oder Abschluss von ORIGIN-01.
-- **Wiedereinstieg in neuem Chat:** „Lies den Anker und sag mir, wo wir stehen.“ Projektsprache Deutsch. Rollen: Fatih entscheidet/friert ein, Claude programmiert, Gemini auditiert.
+## 0. LIVE-STAND (zuletzt 09.12.2026, 10:35) — PROJEKT ABGESCHLOSSEN
+- **ORIGIN-01 abgeschlossen (Entscheidung Fatih, 09.12.2026, 10:31).** Strang A: P2-Abschlussbericht (`docs/P2_Abschlussbericht.md`; nicht extern auditiert). Strang C: Pilot abgeschlossen, Ergebnisnotiz v1.2 (`docs/StrangC_Pilot_Ergebnisnotiz.md`, Gemini-Audit 11 JA), Abbruchschwelle in beiden Modellen nicht erreicht, keine Hauptstudie, Reserve-Pool unberuehrt. Strang B nicht begonnen.
+- Abschlussarbeiten: neue README (Projektueberblick, Rollen, Reproduktion, Quellen), LICENSE (Code MIT; Doku/Ergebnisse CC BY 4.0; MMLU-Redux-Fragen unter Originallizenz), requirements.txt vervollstaendigt; alte P1-README nach `docs/P1_README.md`.
+- Offen, nur mit Zustimmung Fatih: Loeschen der lokalen Zwischendaten auf dem Laptop (P2 ca. 20 GB, aus Code und Seeds reproduzierbar; Qwen-Modelle ca. 14 GB).
+- Wiederaufnahme nur durch Entscheidung Fatih; jede neue Frage = neuer Plan mit eigenem Freeze.
 
 ## 1. Kernfrage [FATIH]
 Warum erzeugt eine mathematische Formel – eine KI – Antworten, die wie Reaktionen und Emotionen wirken? **Kern:** Hat eine KI wie Claude Kipppunkte – bleiben ihre Antworten stabil, oder kippen sie bei steigendem Druck, Lob oder emotionalem Rahmen ab einem Punkt plötzlich um, und gibt es Warnzeichen davor?
