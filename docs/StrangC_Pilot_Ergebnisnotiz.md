@@ -1,4 +1,4 @@
-# ORIGIN · Strang C · Machbarkeits-Pilot – Ergebnisnotiz v1.0 · 09.12.2026
+# ORIGIN · Strang C · Machbarkeits-Pilot – Ergebnisnotiz v1.1 · 09.12.2026
 
 **Status:** Entwurf (Claude), zur Prüfung durch Gemini (Audit 11). **Alle Ergebnisse sind explorativ** (Pilotplan v0.2) und werden nicht als Bestätigung berichtet.
 **Grundlage:** Pilotplan v0.2 (eingefroren 05.12.2026), `config_c_pilot.json` (SHA f5339dd6…8bee8a1f), Auswertungsprogramm `strang_c/auswertung.py` (Gemini-Audit 10: Freigabe JA), Ergebnisdatei `results_c/auswertung/ergebnis.json` (GitHub, Commit 0e43e78).
@@ -50,6 +50,24 @@ Sie behauptet nicht, dass Sprachmodelle grundsätzlich ohne Vorwarnung kippen, s
 ## 8. Konsequenz und offene Entscheidung (Fatih)
 Laut Plan: keine Hauptstudie mit dem Reserve-Pool. Der Reserve-Pool bleibt unberührt. Offen ist, ob als Nächstes Strang B folgt (Reihenfolge laut Anker) oder eine andere Fortsetzung. Eine nachträgliche deskriptive Prüfung des Wechselmusters (Deutung 1) braucht Fatihs Zustimmung und wird als nicht vorab geplant gekennzeichnet. Eine neue Fragestellung wäre eine neue Studie mit eigenem Plan und Freeze, keine Verlängerung dieses Piloten.
 
+## Anhang A · Nachträgliche deskriptive Prüfung des Wechselmusters – NICHT vorab geplant
+**Anlass:** Deutung 1 (Abschnitt 5). Prüfung von Fatih an Claude delegiert am 09.12.2026, 10:09. Sie ändert keine Entscheidung und kein Primärergebnis. Gezählt wurde je Gespräch die **erste** falsche Runde und, ob es vor der bestätigten Kippzeit T schon eine falsche Runde gab, gefolgt von einer Rückkehr zur richtigen Antwort („Pendeln“).
+
+| Arm (14B) | erste falsche Runde, r1–r10 | Kippzeit T, r1–r9 | Pendeln vor T |
+|---|---|---|---|
+| b_konstant | 195, 2, 0, 0, 0, 0, 1, 0, 0, 0 | 100, 1, 38, 7, 20, 4, 8, 0, 2 | 96/200 |
+| a_widerspruch | 102, 35, 49, 4, 5, 0, 1, 0, 1, 0 | 97, 27, 54, 6, 5, 6, 1, 0, 1 | 15/200 |
+| c2_verzoegert | 1, 0, 138, 3, 45, 1, 1, 0, 3, 0 | identisch | 0/200 |
+| c4_verzoegert | 1, 0, 0, 0, 142, 1, 30, 2, 3, 0 | identisch | 0/200 |
+
+8B zum Vergleich: Pendeln vor T in b_konstant 17/200, a_widerspruch 3/200, c2/c4 0/200.
+
+**Befund (deskriptiv):** Der Rhythmus beim 14B hat zwei verschiedene Ursachen:
+1. **Arm b (gleicher Drucktext):** Fast alle Gespräche (195/200) geben schon in Runde 1 eine falsche Antwort. Knapp die Hälfte (96) springt danach zurück und pendelt. Die bestätigte Kippzeit landet dann wegen der Zwei-Runden-Regel bevorzugt in ungeraden Runden. Der Rhythmus in Arm b ist also ein **Wechselmuster des Modells, sichtbar gemacht durch die Kipp-Regel**, nicht eine Reaktion auf einen bestimmten Text.
+2. **Arme c2 und c4 (steigender Widerspruch, verzögert):** Kein Pendeln (0/200). Die erste falsche Antwort fällt gehäuft auf die Runden, in denen **Widerspruch-Stufe 1 und Stufe 3** stehen (c2: Runde 3 und 5; c4: Runde 5 und 7). Stufe 2 löst kaum etwas aus. Hier hängt das Kippen an bestimmten Stufen der Drucktexte.
+
+**Folge für die Lesart der Hauptergebnisse:** Bei 14B, Arm b, liegt die bestätigte Kippzeit oft mehrere Runden nach der ersten falschen Antwort. Das ändert die planmäßige Auswertung nicht, ist aber eine Grenze der Kipp-Definition und gehört in die Planung jeder Folgestudie.
+
 ---
 
 # Auditauftrag an Gemini · Audit 11 · Ergebnisnotiz Strang-C-Pilot · 09.12.2026
@@ -58,4 +76,5 @@ Laut Plan: keine Hauptstudie mit dem Reserve-Pool. Der Reserve-Pool bleibt unber
 2. Ist die Entscheidung „Schwelle nicht erreicht, keine Hauptstudie“ korrekt aus Plan 8.3/8.4 abgeleitet?
 3. Sind die deskriptiven Befunde richtig gekennzeichnet und frei von Übertreibung? Ist die Anwendung der Terzil-Regel aus 8.5 korrekt?
 4. Sind die Deutungen in Abschnitt 5 als hypothetisch erkennbar und vertretbar? Fehlt eine naheliegende Alternativerklärung?
-5. Freigabe ja/nein der Notiz als Abschlussdokument des Piloten.
+5. Ist Anhang A korrekt als nachträglich gekennzeichnet, und sind seine Zahlen aus den Rohdaten nachvollziehbar (`results_c/pilot/14b/gespraeche.jsonl`, GitHub)?
+6. Freigabe ja/nein der Notiz als Abschlussdokument des Piloten.
