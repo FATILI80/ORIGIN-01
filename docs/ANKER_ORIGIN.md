@@ -2,7 +2,7 @@
 
 ## 0. LIVE-STAND (zuletzt 09.12.2026, 09:20) — in neuem Chat zuerst lesen
 - **Strang-C-Pilot KOMPLETT.** 8B: 200 Fragen, 92 mit Kippen, technisch gueltig (Ausreisser 2,76 %). 14B: 200 Fragen, 198 mit Kippen, technisch gueltig (Ausreisser 0,67 %), Ende 08.12. 04:54; nach dem versehentlich geschlossenen Fenster per Resume fortgesetzt, keine doppelten Fragen. Beide Rohdatensaetze auf GitHub (`results_c/pilot/8b/`, `results_c/pilot/14b/`, Commit e9f0439).
-- **Noch KEINE inhaltliche Auswertung angesehen.** Naechster Schritt: Claude schreibt das Auswertungsprogramm exakt nach Pilotplan v0.2 Abschnitt 8 (Option D, Abschnitt 8.3; fehlende Buchstaben zaehlen, Gemini N-02), Gemini auditiert es, dann laeuft es GENAU EINMAL.
+- **Noch KEINE inhaltliche Auswertung angesehen.** Auswertungsprogramm `strang_c/auswertung.py` geschrieben (09.12., Commit 0e717c9; 7 synthetische Tests gruen, Einmal-Schutz). Auditauftrag 10 an Gemini: `docs/Gemini_Auditauftrag_Auswertung_2026-12-09.md`. Naechster Schritt: Gemini-Audit -> Freigabe Fatih -> Lauf GENAU EINMAL (`python strang_c/auswertung.py`, ca. 1-2 min).
 - Danach: Ergebnisbericht, Gemini-Audit, Entscheidung Fatih (Schwelle erreicht -> Hauptstudie mit Reserve-Pool, ggf. GPU; nicht erreicht -> kurze Notiz, dann Strang B). P2-Abschlussbericht Strang A nebenbei.
 - **Wiedereinstieg in neuem Chat:** „Lies den Anker und sag mir, wo wir stehen.“ Projektsprache Deutsch. Rollen: Fatih entscheidet/friert ein, Claude programmiert, Gemini auditiert.
 
